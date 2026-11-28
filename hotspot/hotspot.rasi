@@ -1,7 +1,7 @@
 * {
     font: "JetBrainsMono Nerd Font 10.5";
     background-color: transparent;
-    text-color: #7c8194;
+    text-color: #7d7d83;
     border-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -9,7 +9,7 @@ window {
     width: 400px;
     location: center;
     anchor: center;
-    background-color: rgba(18, 19, 24, 0.92);
+    background-color: rgba(17, 17, 18, 0.80);
     border: 1px;
     border-color: rgba(255, 255, 255, 0.08);
     border-radius: 14px;
@@ -18,17 +18,17 @@ window {
 
 mainbox { children: [ inputbar, message, listview ]; spacing: 12px; }
 inputbar { children: [ prompt ]; padding: 2px 4px 5px; }
-prompt { text-color: #e2e4ec; font: "JetBrainsMono Nerd Font SemiBold 12"; }
+prompt { text-color: #e4e4e6; font: "JetBrainsMono Nerd Font SemiBold 12"; }
 entry { placeholder: ""; }
 
 message {
     padding: 12px 14px;
-    background-color: #16171d;
+    background-color: #1a1a1c;
     border: 1px;
     border-color: rgba(255, 255, 255, 0.08);
     border-radius: 10px;
 }
-textbox { text-color: #a4a9b8; }
+textbox { text-color: #a8a8ad; }
 
 listview {
     lines: 6;
@@ -45,10 +45,10 @@ element {
     border-color: transparent;
     children: [ element-text ];
 }
-element-text { vertical-align: 0.5; text-color: #7c8194; }
+element-text { vertical-align: 0.5; text-color: #7d7d83; }
 element selected.normal {
-    background-color: #2c303d;
+    background-color: #2a2a2d;
     border-color: rgba(255, 255, 255, 0.16);
-    text-color: #e2e4ec;
+    text-color: #e4e4e6;
 }
-element-text selected.normal { text-color: #e2e4ec; }
+element-text selected.normal { text-color: #e4e4e6; }

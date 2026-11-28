@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import html
 import json
+import os
 import ipaddress
 import secrets
 import sqlite3
@@ -25,7 +26,7 @@ def notify(message):
     subprocess.run(['notify-send', 'Hotspot', message])
 
 def prompt(title, options=None, password=False, message=None, initial=None):
-    args = ['rofi', '-no-config', '-theme', str(Path.home() / '.config/rofi/hotspot.rasi'),
+    args = ['rofi', '-no-config', '-theme', os.environ.get('HOTSPOT_RASI', str(Path.home() / '.config/rofi/hotspot.rasi')),
             '-dmenu', '-i', '-markup-rows', '-kb-cancel', 'Escape,Super+f', '-p', title]
     if options:
         args += ['-no-custom']
@@ -47,7 +48,7 @@ def prompt(title, options=None, password=False, message=None, initial=None):
 def password_prompt(title, message):
     visible, value = False, ''
     while True:
-        args = ['rofi', '-no-config', '-theme', str(Path.home() / '.config/rofi/hotspot.rasi'),
+        args = ['rofi', '-no-config', '-theme', os.environ.get('HOTSPOT_RASI', str(Path.home() / '.config/rofi/hotspot.rasi')),
                 '-dmenu', '-kb-cancel', 'Escape,Super+f', '-p', title, '-kb-custom-1', 'Alt+s', '-filter', value,
                 '-theme-str', 'mainbox { children: [ inputbar, message ]; }',
                 '-theme-str', 'inputbar { children: [ prompt, entry ]; }',
@@ -324,9 +325,9 @@ def menu():
         ssid = nm('-g', '802-11-wireless.ssid', 'connection', 'show', PROFILE)
         choices = [('   Stop hotspot' if on else '   Start hotspot'),
                    '   Show connection details', '󰌢   Connected devices', '󰑕   Change network name', '󰌆   Change password']
-        status = "<span foreground='#88b896'>● Active</span>" if on else "<span foreground='#c47c88'>○ Offline</span>"
-        message = (f"<span foreground='#e2e4ec'>SSID: {html.escape(ssid)}</span>  {status}"
-                   "\n<span foreground='#525666' size='small'>↵ Enter to select  •  Esc to close</span>")
+        status = "<span foreground='#e4e4e6'>● Active</span>" if on else "<span foreground='#6a6a70'>○ Offline</span>"
+        message = (f"<span foreground='#cfcfd2'>SSID: {html.escape(ssid)}</span>  {status}"
+                   "\n<span foreground='#55555a' size='small'>↵ Enter to select  •  Esc to close</span>")
         action = prompt('󰤨  Wi-Fi Hotspot', choices, message=message)
         if action is None:
             return
@@ -363,22 +364,27 @@ def menu():
             nm('connection', 'modify', PROFILE, 'wifi-sec.psk' if password else '802-11-wireless.ssid', value)
             notify('Settings saved. Restart the hotspot to apply them.' if active() else 'Settings saved.')
 
-try:
-    command = sys.argv[1] if len(sys.argv) > 1 else 'menu'
-    if command == 'status':
-        on = active()
-        print(json.dumps({'text': '󰀂 ' + ('ON' if on else 'OFF'), 'class': 'active' if on else 'inactive', 'tooltip': 'Hotspot ' + ('active' if on else 'off') + '\nLeft click: settings\nRight click: toggle'}))
-    elif command == 'setup':
-        ensure()
-    elif command == 'devices-json':
-        print(json.dumps(leases()))
-    elif command == 'toggle':
-        toggle()
-    else:
-        menu()
-except Exception as e:
-    if len(sys.argv) > 1 and sys.argv[1] == 'status':
-        print(json.dumps({'text': '󰀂 ?', 'tooltip': html.escape(str(e)), 'class': 'error'}))
-    else:
-        notify(str(e))
-    sys.exit(1)
+def main():
+    try:
+        command = sys.argv[1] if len(sys.argv) > 1 else 'menu'
+        if command == 'status':
+            on = active()
+            print(json.dumps({'text': '󰀂 ' + ('ON' if on else 'OFF'), 'class': 'active' if on else 'inactive', 'tooltip': 'Hotspot ' + ('active' if on else 'off') + '\nLeft click: settings\nRight click: toggle'}))
+        elif command == 'setup':
+            ensure()
+        elif command == 'devices-json':
+            print(json.dumps(leases()))
+        elif command == 'toggle':
+            toggle()
+        else:
+            menu()
+    except Exception as e:
+        if len(sys.argv) > 1 and sys.argv[1] == 'status':
+            print(json.dumps({'text': '󰀂 ?', 'tooltip': html.escape(str(e)), 'class': 'error'}))
+        else:
+            notify(str(e))
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()
