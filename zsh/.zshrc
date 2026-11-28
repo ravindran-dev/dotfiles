@@ -84,16 +84,37 @@ git_prompt() {
 }
 
 # Original two-line design, rebuilt from the actual terminal size.
+# Segments are measured (visible characters, colour codes stripped) and the
+# least useful ones are dropped first, so git info survives in narrow tiles:
+#   full -> distro icon + user -> drop user -> drop git -> truncate the path.
+_prompt_vislen() {   # visible length of a prompt string
+  setopt localoptions extendedglob
+  local s=${(%)1}
+  s=${s//$'\e'\[[0-9;]#m/}
+  print -r -- ${#s}
+}
 _build_responsive_prompt() {
   local -i width=${COLUMNS:-80} budget=$(( ${COLUMNS:-80} > 8 ? ${COLUMNS:-80} - 3 : 2 ))
-  local top='%F{81}╭─%f '
-  if (( width >= 85 )); then
-    top+="%F{141} ${_PROMPT_DISTRO}%f %F{245}·%f "'%F{250} %n%f %F{245}·%f '
-  elif (( width >= 45 )); then
-    top+='%F{141}%f %F{250}%n%f %F{245}·%f '
-  fi
-  top+='%F{117} %~%f'
-  (( width >= 100 )) && [[ -n $_PROMPT_GIT ]] && top+=" %F{245}·%f $_PROMPT_GIT"
+  local sep=' %F{245}·%f '
+  local head='%F{81}╭─%f '
+  local distro="%F{141} ${_PROMPT_DISTRO}%f"
+  local user='%F{250} %n%f'
+  local tux='%F{141}%f %F{250}%n%f'
+  local dir='%F{117} %~%f'
+  local git=$_PROMPT_GIT
+  local -a variants
+  variants=(
+    "${distro}${sep}${user}${sep}${dir}${git:+${sep}${git}}"
+    "${tux}${sep}${dir}${git:+${sep}${git}}"
+    "${dir}${git:+${sep}${git}}"
+    "${dir}"
+  )
+  local v top="${head}${variants[-1]}"
+  for v in "${variants[@]}"; do
+    if (( $(_prompt_vislen "${head}${v}") <= budget )); then
+      top="${head}${v}"; break
+    fi
+  done
   PROMPT=$'\n'"%${budget}<…<${top}%<<"$'\n''%F{81}╰─%f %(?.%F{120}.%F{203})❯%f '
   RPROMPT=''
   typeset -g _PROMPT_WIDTH=$width
