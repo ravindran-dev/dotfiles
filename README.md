@@ -36,6 +36,7 @@ This repository maintains a streamlined, production-grade Arch Linux development
 
 - **Automated Workstation Setup**: End-to-end bootstrapping script (`autosetup.sh`) for Arch Linux, Ubuntu, and Debian.
 - **Integrated Hotspot Manager**: Standalone Rofi UI and NetworkManager automation with hardened WPA2-AES security, Protected Management Frames (802.11w), client tracking, and Waybar integration.
+- **GRAPHITE SwayFX Companion (`~/swayfx`)**: Monochrome SwayFX desktop consuming `hotspot/` and `openwhispr/` from this repo, with logo-only Waybar AI usage monitors (Claude Code, Codex, Antigravity) with per-provider quota popups, `Super + v` text + image clipboard history (`cliphist` + `wofi`), and a centered Active Window + `mako` Notification Center popup (per-item clear, Clear All, and Do Not Disturb).
 - **Productive Shell Architecture**: Optimized Zsh setup with autosuggestions, syntax highlighting, customized dircolors, and minimal git status prompt.
 - **Modern CLI Stack**: Curated configuration for `bat`, `fzf`, `zoxide`, `fastfetch`, and AI-assisted terminal workflows.
 
