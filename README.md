@@ -181,15 +181,27 @@ source ~/.zshrc
 
 ---
 
-## Author & Connect
+## Author — Ravindran S
 
-**Ravindran S**  
-*Software Development Engineer • Systems & Full-Stack Developer*
+> Developer · ML Enthusiast · Neovim Customizer · Linux Power User
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ravindran-s-982702327)
-[![GitHub](https://img.shields.io/badge/GitHub-111111?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ravindran-dev)
-[![Portfolio](https://img.shields.io/badge/Portfolio-2563EB?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ravindran-dev.github.io)
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ravindrans.dev@gmail.com)
+Hi, I'm **Ravindran S**, an engineering student passionate about:
+
+- **Linux & System Engineering**
+- **AIML** (Artificial Intelligence & Machine Learning)
+- **Full-stack Web Development**
+- **Hackathon-grade Project Development**
+
+`R NVIM` is my personal Neovim distribution — built to be fast, minimal, and productive.
+
+## Connect
+
+| Channel | Link |
+| --- | --- |
+| **GitHub** | [github.com/ravindran-dev](https://github.com/ravindran-dev) |
+| **LinkedIn** | [linkedin.com/in/ravindran-s-982702327](https://www.linkedin.com/in/ravindran-s-982702327) |
+| **Portfolio** | [ravindran-dev.github.io](https://ravindran-dev.github.io) |
+| **Email** | [ravindrans.dev@gmail.com](mailto:ravindrans.dev@gmail.com) |
 
 ---
 
