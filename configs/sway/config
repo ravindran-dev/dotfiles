@@ -1,0 +1,289 @@
+### MOD KEY
+set $mod Mod4
+
+### APPS
+set $term kitty
+set $menu wofi --show drun
+
+### WORKSPACE NAMES
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+
+### DIRECTIONS
+# (no vim "h"/"l" here - $mod+h is keybindings help, $mod+l is lock; use arrow keys for left/right)
+set $down j
+set $up k
+
+### LOOK - GRAPHITE (developer edition)
+# One monochrome palette across sway, waybar, popups, mako, wofi, rofi,
+# swaylock and kitty - see THEME.md. No hue anywhere: hierarchy comes from
+# luminance only, and "liquidity" from swayfx's desaturated blur + soft
+# shadows + rounded corners (swayfx.conf), not from colour.
+default_border pixel 2
+default_floating_border pixel 2
+titlebar_padding 8 4
+gaps inner 8
+gaps outer 10
+smart_gaps off
+font pango:JetBrainsMono Nerd Font 10
+
+# Glossy grey frame (Hyprland-style). swayfx has no gradient borders, so the
+# gloss is built from a crisp light-grey 2px edge + a soft light halo
+# (shadow_color in swayfx.conf) on the focused window; unfocused windows get
+# a quiet dark edge and a normal dark drop shadow.
+# class                 border  bg      text    indicator child_border
+client.focused          #8a8a90 #1a1a1c #e4e4e6 #a8a8ad   #8a8a90
+client.focused_inactive #2e2e31 #141416 #7d7d83 #2e2e31   #2e2e31
+client.unfocused        #222225 #111112 #5a5a5f #222225   #222225
+client.urgent           #cfcfd2 #2a2a2d #e4e4e6 #cfcfd2   #cfcfd2
+client.placeholder      #0a0a0b #0a0a0b #5a5a5f #0a0a0b   #0a0a0b
+client.background       #0a0a0b
+
+### WALLPAPER
+# The wallpaper is awww's alone (Super+W picker, animated transitions, saved
+# choice restored at login). swaybg is disabled: sway restarts it on every
+# reload and, being newer on the same background layer, it covers awww.
+swaybg_command -
+exec_always python3 /home/ravi/.config/sway/wallpaper/wallpaper.py restore
+exec python3 /home/ravi/.config/sway/wallpaper/wallpaper.py thumbs
+
+### AUTOSTART
+exec_always systemctl --user set-environment XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland QT_QPA_PLATFORM=wayland
+exec_always systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK
+exec_always dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland QT_QPA_PLATFORM=wayland
+# Unlock kwalletd6 via pam_kwallet5 (SDDM sets PAM_KWALLET5_LOGIN, but Sway
+# does not run /etc/xdg/autostart/pam_kwallet_init.desktop on its own).
+exec sh -c '[ -x /usr/lib/pam_kwallet_init ] && /usr/lib/pam_kwallet_init'
+# Tray registry that outlives waybar restarts (waybar then only hosts it);
+# without this, every sway reload kills Electron tray icons - and OpenWhispr's
+# control menu with them. Must start before waybar.
+exec python3 /home/ravi/.config/sway/sni-watcher.py
+exec_always gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+exec_always gsettings set org.gnome.desktop.interface gtk-theme Adwaita-dark
+# The sway bar lives in ~/.config/sway/waybar so the Hyprland waybar setup in
+# ~/.config/waybar stays untouched.
+exec_always sh -c 'pkill -x waybar || true; exec waybar -c "$HOME/.config/sway/waybar/config" -s "$HOME/.config/sway/waybar/style.css"'
+# mako owns notifications in sway; swaync (Hyprland's daemon) is D-Bus
+# activated and would otherwise grab org.freedesktop.Notifications first.
+exec sh -c 'pkill -x swaync; sleep 0.3; exec mako'
+bindsym $mod+n exec $HOME/.config/sway/waybar/scripts/popup.sh notifications
+bindsym $mod+Shift+n exec makoctl dismiss --all
+# nm-applet removed: waybar's network module + network-popup.sh + right-click
+# nm-connection-editor cover it, and no VPN profiles exist. Saved ~48 MB RSS.
+# Restore with: exec nm-applet
+exec wl-paste --type text --watch cliphist store
+exec wl-paste --type image --watch cliphist store
+exec_always sh -c 'pkill -x swayidle || true; exec /home/ravi/.config/sway/idle.sh'
+exec_always /home/ravi/.config/sway/power-mode.sh --watch
+exec_always python3 /home/ravi/.config/sway/wifi-smart-switch.py
+# Volume OSD bar. NOT wob: wob has no rounded-corner support at all, and
+# swayfx can't round a layer-shell surface's own content either (only its
+# shadow - see volume-osd-gtk.py's docstring for the full story) - this is
+# a small GTK layer-shell overlay instead, styled with real CSS
+# border-radius. Plain exec_always, no pkill+restart: the daemon script
+# itself uses a flock so a second reload's attempt to start another copy
+# just exits immediately instead of duplicating it - see the comment in
+# volume-osd-daemon.sh for why pkill (by name OR by full command line
+# pattern) doesn't work safely for this specific process.
+exec_always /home/ravi/.config/sway/volume-osd-daemon.sh
+# Keeps workspace numbers contiguous as they're opened/closed (e.g. 1, 2,
+# 5 becomes 1, 2, 3 once nothing's left on 3 or 4) - see
+# workspace-renumber.py's own docstring for the collision-safety proof.
+exec_always /home/ravi/.config/sway/workspace-renumber-daemon.sh
+# Hyprland-style dwindle: each new window splits along the focused window's
+# longer side (wide -> side by side, tall -> stacked). Single instance via lock.
+exec_always python3 /home/ravi/.config/sway/autotiling.py
+# Minimal fade-in animation on new windows and workspace switches (single instance).
+exec_always python3 /home/ravi/.config/sway/animations.py
+# OpenWhispr state for the bar button (listening/ready/off). Runs OUTSIDE
+# waybar: waybar's tray is the StatusNotifierWatcher, so asking it from the
+# bar's own image-module exec would deadlock the bar.
+exec_always python3 /home/ravi/.config/sway/waybar/scripts/openwhispr-ctl.py watch
+# Warm bar popups: GTK pre-imported, waiting on a FIFO, so a click shows the
+# popup without ~0.3 s of Python/GTK start-up (scripts/popup.sh; one lock each).
+# AI usage popup (Claude/Codex limits) pre-started for an instant open
+exec_always $HOME/.local/bin/ai-usage-popup --serve
+exec_always sh -c 'for p in wifi bluetooth volume calendar hotspot wallpaper notifications media; do python3 "$HOME/.config/sway/waybar/$p-popup/${p}_popup.py" --serve & done' 
+
+### TERMINAL
+bindsym $mod+Return exec $term
+
+### APP LAUNCHER
+bindsym $mod+d exec $menu
+
+### CLOSE WINDOW
+bindsym $mod+q kill
+
+### RELOAD / EXIT
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec /home/ravi/.config/sway/power-menu.sh
+
+### LOCK / LOGOUT
+bindsym $mod+l exec /home/ravi/.config/sway/lock.sh
+bindsym $mod+Ctrl+l exec /home/ravi/.config/sway/lock.sh
+bindsym $mod+Escape exec /home/ravi/.config/sway/lock.sh
+bindsym $mod+Shift+Escape exec /home/ravi/.config/sway/power-menu.sh
+
+### LID SWITCH
+# Flush external USB SSD and turn off display on lid close while logind
+# enters sleep; on lid open, wake panel cleanly and lock if closed >= 5 min.
+bindswitch --reload lid:on exec /home/ravi/.config/sway/lid-close.sh
+bindswitch --reload lid:off exec /home/ravi/.config/sway/lid-open.sh
+
+### MOVE FOCUS
+bindsym $mod+Left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+Right focus right
+
+### MOVE WINDOWS
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+Right move right
+### WORKSPACES
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace $ws5
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+bindsym $mod+Shift+5 move container to workspace $ws5
+bindgesture swipe:3:left workspace next
+bindgesture swipe:3:right workspace prev
+### LAYOUTS
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+b splith
+bindsym $mod+Shift+f layout toggle split
+bindsym Print exec /home/ravi/.config/sway/screenshot.sh full
+bindsym Shift+Print exec /home/ravi/.config/sway/screenshot.sh area
+bindsym Ctrl+Print exec /home/ravi/.config/sway/screenshot.sh clip
+# Area screenshot on a mod-combo (Print key is awkward on laptops without Fn):
+# saves to file, copies to clipboard, and offers Copy/Delete notification.
+bindsym $mod+Shift+s exec /home/ravi/.config/sway/screenshot.sh area-copy
+### CUSTOM APP BINDINGS
+bindsym $mod+b exec firefox
+bindsym $mod+e exec env GTK_THEME=Adwaita:dark thunar   # file manager, neutral dark GTK (KDE settings.ini says light Breeze)
+bindsym $mod+Shift+m exec thunderbird  # email client
+bindsym $mod+Shift+v exec code         # VS Code
+bindsym $mod+Shift+d exec discord      # or any app
+
+### HOTSPOT
+# Wi-Fi hotspot popup (GTK, backend ~/dotfiles/hotspot/hotspot.py); --fixed = bar position
+bindsym $mod+Shift+h exec $HOME/.config/sway/waybar/scripts/popup.sh hotspot --fixed
+
+### OPENWHISPR
+# Voice dictation (~/dotfiles/openwhispr) - OpenWhispr keeps its own floating
+# pill in the bottom-right corner (vendor layout).
+# OpenWhispr exports no D-Bus control service on sway (only in GNOME/Hyprland
+# mode), so these click its tray-menu items over D-Bus instead.
+bindsym $mod+grave exec $HOME/.config/sway/waybar/scripts/openwhispr.sh toggle
+bindsym Ctrl+Shift+space exec $HOME/.config/sway/waybar/scripts/openwhispr.sh agent
+# Recorder pill + meeting toast: float on top, no border, never steal focus
+for_window [app_id="(?i)open-?whispr" title="Voice Recorder|Meeting Notification"] floating enable, sticky enable, border none
+for_window [class="(?i)open-?whispr" title="Voice Recorder|Meeting Notification"] floating enable, sticky enable, border none
+no_focus [app_id="(?i)open-?whispr" title="Voice Recorder|Meeting Notification"]
+no_focus [class="(?i)open-?whispr" title="Voice Recorder|Meeting Notification"]
+for_window [app_id="(?i)open-?whispr" title="Control Panel"] floating enable, move position center
+for_window [class="(?i)open-?whispr" title="Control Panel"] floating enable, move position center
+
+### WALLPAPER
+bindsym $mod+w exec $HOME/.config/sway/waybar/scripts/popup.sh wallpaper
+bindsym Ctrl+Alt+w exec python3 $HOME/.config/sway/wallpaper/wallpaper.py random
+
+### KEYBINDINGS POPUP
+# Searchable list of every bindsym in this file, grouped by section (requires wofi).
+bindsym $mod+h exec sh -c '/home/ravi/.config/sway/show_keybindings.sh'
+
+### CLIPBOARD HISTORY
+# cliphist itself already runs via the wl-paste --watch line in AUTOSTART -
+# this just browses it. Centered (keyboard-triggered, no button to align to).
+bindsym $mod+v exec sh -c '/home/ravi/.config/sway/clipboard-popup.sh'
+
+### FASTFETCH POPUP TERMINAL
+bindsym $mod+t exec kitty --title fastfetch-popup -o font_size=11.5 -o window_padding_width=12 -e sh -c 'fastfetch; exec zsh'
+for_window [app_id="kitty" title="fastfetch-popup"] floating enable, resize set 900 490, move position center
+
+
+### FLOATING
+bindsym $mod+Shift+space floating toggle
+floating_modifier $mod normal
+# wofi launcher (layer-shell, location=center) is unaffected by for_window;
+# this rule only positions --normal-window wofi instances (waybar popups).
+# Initial placement only - network-popup.sh's reposition_once() corrects the
+# final resting position once wofi's real content size is known. Must be
+# "move absolute position", not plain "move position": plain position is
+# relative to the workspace's usable area (inset by gaps + the bar's
+# reserved exclusive zone), which silently offsets floating windows by
+# ~(+22,+64) here - "absolute" places them at the true screen origin.
+for_window [app_id="wofi"] floating enable, border pixel 0, sticky enable, move absolute position 1538 48
+
+# waybar on-click windows: float them under the modules instead of tiling
+for_window [app_id="kitty" title="btop"] floating enable, resize set 1100 700, move position center
+for_window [app_id="kitty" title="Calendar"] floating enable, resize set 520 400, move absolute position 1390 48
+
+
+
+### AUDIO
+# Each binding still does the real pactl change, then feeds the resulting
+# level to the volume OSD's FIFO (volume-osd.sh reads it back from pactl
+# rather than assuming the delta applied cleanly, since it's already
+# clamped at 0/100 either way).
+bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5% && /home/ravi/.config/sway/volume-osd.sh
+bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5% && /home/ravi/.config/sway/volume-osd.sh
+bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle && /home/ravi/.config/sway/volume-osd.sh
+
+### BRIGHTNESS
+bindsym XF86MonBrightnessUp exec brightnessctl set +5%
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+
+### INPUT / MOUSE / TOUCHPAD
+input "type:pointer" {
+    # Windows-style mouse wheel direction.
+    natural_scroll disabled
+}
+input "type:touchpad" {
+    natural_scroll enabled
+    # Windows / Hyprland style: tap = click, and tap-then-touch-and-move =
+    # drag (double-tap-drag to select text) - no press-and-hold needed.
+    tap enabled
+    tap_button_map lrm
+    drag enabled
+    drag_lock disabled
+    dwt enabled
+    middle_emulation enabled
+    scroll_method two_finger
+}
+input "7247:72:SIGMACHIP_Usb_Mouse" {
+    natural_scroll disabled
+}
+input "1267:12826:ELAN0788:00_04F3:321A_Mouse" {
+    natural_scroll disabled
+}
+input "type:mouse" {
+    natural_scroll disabled
+}
+
+### BAR
+
+### SWAYFX EYE CANDY
+# All swayfx-only commands live in swayfx.conf because they hard-error on
+# vanilla sway. A missing include is non-fatal, so if that file isn't
+# installed (vanilla sway), the config still loads - just without effects.
+include /home/ravi/.config/sway/swayfx.conf
+
+### NVIDIA (hybrid Intel + RTX)
+# Optional, installed separately by nvidia/install-nvidia.sh. Missing
+# include is non-fatal, so this line is inert until that runs.
+include /home/ravi/.config/sway/nvidia.conf
+
+output eDP-1 max_render_time 1
+
+# Jump directly to activating window (e.g. clicking a notification)
+focus_on_window_activation focus
