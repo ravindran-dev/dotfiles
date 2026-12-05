@@ -1,0 +1,49 @@
+/* GRAPHITE hotspot menu for sway: the shared ~/.config/rofi/hotspot.rasi
+ * (also used by Hyprland) + sway-only geometry matching the Wi-Fi popup
+ * (320px wide, 16px insets, 40px rows, 13px type), placed under the bar's
+ * hotspot module, near-opaque so it reads with or without swayfx blur. */
+@import "~/.config/rofi/hotspot.rasi"
+
+* {
+    font: "JetBrainsMono Nerd Font 10";
+}
+
+window {
+    /* rofi 2.1 on sway hides north-east anchored windows entirely, so
+     * anchor top-centre and shift right onto the hotspot module (x≈1323).
+     * Centre-anchored: the offset holds whatever the width. */
+    location: north;
+    anchor: north;
+    x-offset: 363px;
+    y-offset: 6px;
+    width: 320px;
+    padding: 0px 0px 8px 0px;
+    border-radius: 14px;
+    border-color: rgba(255, 255, 255, 0.07);
+    background-color: rgba(17, 17, 18, 0.95);
+}
+
+mainbox { spacing: 0px; }
+
+inputbar { padding: 12px 16px 8px 16px; }
+prompt   { font: "JetBrainsMono Nerd Font SemiBold 10.5"; text-color: #cfcfd2; }
+
+message {
+    margin: 0px 12px 8px 12px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.06);
+}
+textbox { font: "JetBrainsMono Nerd Font 9.5"; }
+
+listview { spacing: 2px; padding: 0px 6px; }
+
+element {
+    padding: 10px 10px;
+    border-radius: 8px;
+}
+element selected.normal {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: transparent;
+}

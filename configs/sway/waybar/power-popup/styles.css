@@ -1,0 +1,132 @@
+/* GRAPHITE power popup - Control-Center style GTK3 layer-shell panel. */
+
+window.wifi-popup {
+  background: transparent;
+}
+
+box.wifi-popup-panel {
+  background-color: #111112;
+  border-radius: 14px;
+  border: 1px solid rgba(138, 138, 144, 0.85);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.08),
+    0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.wifi-popup * {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  color: #cfcfd2;
+}
+
+box.power-panel {
+  min-width: 284px;
+  padding-bottom: 12px;
+}
+
+.power-header {
+  padding: 12px 14px 8px 14px;
+}
+
+.power-header label.title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.power-header label.subtitle {
+  font-size: 11px;
+  color: #7d7d83;
+}
+
+.wifi-separator {
+  background-color: rgba(255, 255, 255, 0.08);
+  min-height: 1px;
+  margin: 0 12px 10px 12px;
+}
+
+box.power-grid {
+  margin: 0 12px;
+}
+
+/* Reset GTK3 default button chrome completely */
+button.power-tile,
+button.power-action {
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+button.power-tile {
+  padding: 12px 6px 10px 6px;
+  min-width: 78px;
+}
+
+button.power-action {
+  padding: 9px 11px;
+}
+
+button.power-tile:hover,
+button.power-action:hover,
+button.power-tile.kb-active,
+button.power-action.kb-active {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+button.power-tile:active,
+button.power-action:active {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+button.power-action.danger:hover,
+button.power-action.danger.kb-active {
+  background-color: rgba(224, 96, 79, 0.14);
+  border-color: rgba(224, 96, 79, 0.35);
+}
+
+button.power-action.danger:active {
+  background-color: rgba(224, 96, 79, 0.22);
+}
+
+.tile-icon {
+  font-size: 19px;
+  color: #e4e4e6;
+}
+
+.tile-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e4e4e6;
+}
+
+.tile-key {
+  font-size: 10px;
+  color: #7d7d83;
+}
+
+.action-icon {
+  font-size: 15px;
+  color: #e0604f;
+}
+
+.action-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #e4e4e6;
+}
+
+.action-key {
+  font-size: 10px;
+  font-weight: 600;
+  color: #7d7d83;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 5px;
+  padding: 1px 6px;
+}

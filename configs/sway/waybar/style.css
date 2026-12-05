@@ -1,0 +1,336 @@
+/* GRAPHITE - developer edition waybar.
+ *
+ * Monochrome only: every module is the same neutral grey, and state is
+ * shown by luminance (brighter = needs attention), never by hue.
+ * "Liquid" comes from swayfx blurring this translucent bar with its
+ * saturation at 0 (swayfx.conf: layer_effects "waybar").
+ *
+ * Palette (THEME.md):
+ *   bg-deep #0a0a0b  bg #111112  surface #1a1a1c  raised #222225
+ *   line    #2e2e31  faint #55555a  dim #7d7d83  text #a8a8ad  hi #cfcfd2
+ */
+
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  min-height: 0;
+}
+
+window#waybar {
+  background: rgba(14, 14, 16, 0.55);
+  color: #e4e4e6;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  /* faint top sheen = the "glass" edge */
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* ---- shared module capsule ---------------------------------------- */
+#workspaces,
+#custom-media,
+#custom-window,
+#tray,
+#pulseaudio,
+#network,
+#custom-hotspot,
+#bluetooth,
+#cpu,
+#memory,
+#custom-gpu,
+#power-profiles-daemon,
+#battery,
+#clock,
+#custom-power {
+  margin: 5px 0;
+}
+
+#custom-media,
+#custom-window,
+#tray,
+#pulseaudio,
+#network,
+#custom-hotspot,
+#bluetooth,
+#cpu,
+#memory,
+#custom-gpu,
+#power-profiles-daemon,
+#battery,
+#clock,
+#custom-power {
+  background: rgba(255, 255, 255, 0.035);
+  color: #e4e4e6;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 0 11px;
+  margin-right: 6px;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+#custom-media:hover,
+#tray:hover,
+#pulseaudio:hover,
+#network:hover,
+#custom-hotspot:hover,
+#bluetooth:hover,
+#cpu:hover,
+#memory:hover,
+#custom-gpu:hover,
+#power-profiles-daemon:hover,
+#battery:hover,
+#clock:hover,
+#custom-power:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+/* ---- workspaces: dots of light ------------------------------------ */
+#workspaces {
+  padding-left: 6px;
+}
+
+#workspaces button {
+  background: transparent;
+  color: #8a8a90;
+  border-radius: 8px;
+  min-width: 22px;
+  padding: 0 7px;
+  margin-right: 3px;
+  transition: all 200ms ease;
+}
+
+#workspaces button:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e4e6;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+  background: rgba(255, 255, 255, 0.10);
+  color: #e4e4e6;
+  box-shadow: inset 0 -2px rgba(207, 207, 210, 0.55);
+}
+
+#workspaces button.urgent {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+/* ---- window title: quiet, optically centred ------------------------
+ * margin-right pulls it left: the right cluster is far wider than the
+ * left one, so the true bar centre reads as "crowding the volume pill". */
+#custom-window {
+  background: transparent;
+  border-color: transparent;
+  color: #b4b4b8;
+  padding: 0 14px;
+  margin-right: 56px;
+}
+
+#custom-window:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e4e4e6;
+}
+
+#custom-window.busy {
+  color: #d7d7da;
+}
+
+#custom-window.empty {
+  color: transparent;
+}
+
+/* ---- media: waveform in grey -------------------------------------- */
+#custom-media.playing {
+  color: #cfcfd2;
+}
+
+#custom-media.paused {
+  color: #a8a8ad;
+}
+
+#custom-media.idle {
+  color: #6a6a70;
+  background: transparent;
+  border-color: transparent;
+}
+
+/* ---- state by luminance, not hue ---------------------------------- */
+#pulseaudio.muted,
+#bluetooth.disabled,
+#bluetooth.off,
+#network.disconnected,
+#custom-hotspot.inactive {
+  color: #8a8a90;
+}
+
+#bluetooth.connected,
+#custom-hotspot.active,
+#battery.charging,
+#battery.plugged {
+  color: #cfcfd2;
+}
+
+#battery.warning {
+  color: #e4e4e6;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+#battery.critical:not(.charging) {
+  color: #0a0a0b;
+  background: #cfcfd2;
+  animation: graphite-pulse 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes graphite-pulse {
+  to { background: #6a6a70; }
+}
+
+#custom-hotspot.error {
+  color: #e4e4e6;
+}
+
+#clock {
+  color: #cfcfd2;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---- tooltips ----------------------------------------------------- */
+tooltip {
+  background: rgba(17, 17, 18, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+tooltip label {
+  color: #e4e4e6;
+  padding: 6px 8px;
+}
+
+/* ---- right side: grouped status-line pills ---------------------------
+ * Connectivity and system read as two continuous pills (editor status
+ * line), members are borderless segments with a soft per-item hover.
+ * Icons are #cfcfd2 (set in the format markup), values lead. */
+#connectivity,
+#system {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  margin: 5px 4px 5px 0;
+  padding: 0 2px;
+}
+
+#pulseaudio,
+#network,
+#custom-hotspot,
+#bluetooth,
+#cpu,
+#memory,
+#custom-gpu,
+#power-profiles-daemon,
+#battery {
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  margin: 3px 1px;
+  padding: 0 8px;
+}
+
+#power-profiles-daemon {
+  padding: 0 10px;
+  min-width: 18px;
+}
+
+#pulseaudio:hover,
+#network:hover,
+#custom-hotspot:hover,
+#bluetooth:hover,
+#cpu:hover,
+#memory:hover,
+#custom-gpu:hover,
+#power-profiles-daemon:hover,
+#battery:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+#tray,
+#clock {
+  margin-right: 4px;
+}
+
+#clock {
+  padding: 0 12px;
+}
+
+
+/* ---- AI usage (Claude / Codex / Antigravity logos; ~/swayfx/ai-usage) -
+ * Neutral graphite capsule with three individual logo buttons. */
+#ai-usage {
+  padding: 0 3px;
+  margin: 5px 0 5px 6px;     /* left side, after the music player */
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#custom-ai-claude,
+#custom-ai-codex,
+#custom-ai-antigravity {
+  background-color: transparent;
+  background-size: 16px 16px;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+  border-radius: 7px;
+  margin: 3px 1px;
+  padding: 0;
+  min-width: 26px;
+  min-height: 22px;
+  font-size: 1px;
+  color: transparent;
+  transition: background-color 200ms ease, opacity 200ms ease;
+}
+
+#custom-ai-claude      { background-image: url("/home/ravi/.local/share/ai-usage/icons/claude.svg"); }
+#custom-ai-codex       { background-image: url("/home/ravi/.local/share/ai-usage/icons/codex.svg"); }
+#custom-ai-antigravity { background-image: url("/home/ravi/.local/share/ai-usage/icons/antigravity.png"); }
+
+#custom-ai-claude:hover,
+#custom-ai-codex:hover,
+#custom-ai-antigravity:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+#custom-ai-claude.warning,
+#custom-ai-codex.warning,
+#custom-ai-antigravity.warning {
+  background-color: rgba(224, 177, 79, 0.16);
+}
+
+#custom-ai-claude.critical,
+#custom-ai-codex.critical,
+#custom-ai-antigravity.critical {
+  background-color: rgba(224, 96, 79, 0.22);
+}
+
+#custom-ai-claude.offline,
+#custom-ai-claude.empty,
+#custom-ai-codex.offline,
+#custom-ai-codex.empty,
+#custom-ai-antigravity.offline,
+#custom-ai-antigravity.empty {
+  opacity: 0.45;
+}

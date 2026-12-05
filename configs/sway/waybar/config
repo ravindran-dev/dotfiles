@@ -1,0 +1,207 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "spacing": 4,
+  "margin-top": 8,
+  "margin-left": 10,
+  "margin-right": 10,
+  "modules-left": ["sway/workspaces", "custom/media", "group/ai-usage"],
+  "modules-center": ["custom/window"],
+  "modules-right": ["tray", "group/connectivity", "group/system", "clock", "custom/power"],
+
+  "group/ai-usage": {
+    "orientation": "horizontal",
+    "modules": ["custom/ai-claude", "custom/ai-codex", "custom/ai-antigravity"]
+  },
+
+  "custom/ai-claude": {
+    "exec": "$HOME/.local/share/ai-usage/waybar-module/module.py --provider claude",
+    "return-type": "json",
+    "interval": 60,
+    "signal": 9,
+    "tooltip": true,
+    "on-click": "$HOME/.local/bin/ai-usage-popup claude",
+    "on-click-right": "$HOME/.local/bin/ai-usage-refresh"
+  },
+
+  "custom/ai-codex": {
+    "exec": "$HOME/.local/share/ai-usage/waybar-module/module.py --provider codex",
+    "return-type": "json",
+    "interval": 60,
+    "signal": 9,
+    "tooltip": true,
+    "on-click": "$HOME/.local/bin/ai-usage-popup codex",
+    "on-click-right": "$HOME/.local/bin/ai-usage-refresh"
+  },
+
+  "custom/ai-antigravity": {
+    "exec": "$HOME/.local/share/ai-usage/waybar-module/module.py --provider antigravity",
+    "return-type": "json",
+    "interval": 60,
+    "signal": 9,
+    "tooltip": true,
+    "on-click": "$HOME/.local/bin/ai-usage-popup antigravity",
+    "on-click-right": "$HOME/.local/bin/ai-usage-refresh"
+  },
+
+  "group/connectivity": {
+    "orientation": "horizontal",
+    "modules": ["pulseaudio", "network", "custom/hotspot", "bluetooth"]
+  },
+
+  "group/system": {
+    "orientation": "horizontal",
+    "modules": ["cpu", "memory", "custom/gpu", "power-profiles-daemon", "battery"]
+  },
+
+  "sway/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "format": "{name}"
+  },
+
+  "custom/window": {
+    "exec": "python3 $HOME/.config/sway/waybar/scripts/window-title.py",
+    "return-type": "json",
+    "escape": false,
+    "tooltip": true,
+    "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh notifications",
+    "on-click-right": "python3 $HOME/.config/sway/waybar/notifications-popup/notifications_popup.py --toggle-dnd",
+    "on-click-middle": "python3 $HOME/.config/sway/waybar/notifications-popup/notifications_popup.py --clear"
+  },
+
+
+  "custom/media": {
+    "exec": "python3 $HOME/.config/sway/waybar/scripts/media-visualizer.py",
+    "return-type": "json",
+    "escape": true,
+    "on-click": "$HOME/.config/sway/waybar/scripts/media-click.sh",
+    "on-click-middle": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-scroll-down": "playerctl previous",
+    "tooltip": true
+  },
+
+  "custom/hotspot": {
+    "exec": "python3 $HOME/.config/sway/waybar/hotspot-popup/status.py",
+    "return-type": "json",
+    "interval": 10,
+    "format": "<span color='#cfcfd2'>󰀂</span> {}",
+    "tooltip": true,
+    "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh hotspot",
+    "on-click-right": "python3 $HOME/.config/sway/waybar/hotspot-popup/hotspot_popup.py --toggle"
+  },
+
+  "tray": {
+    "spacing": 10
+  },
+
+  "pulseaudio": {
+    "format": "<span color='#cfcfd2'>{icon}</span> {volume}%",
+    "format-muted": "<span color='#cfcfd2'>󰝟</span> mute",
+    "format-icons": {"default": ["󰕿", "󰖀", "󰕾"]},
+    "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh volume",
+    "on-click-right": "pavucontrol"
+  },
+
+  "network": {
+    "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
+    "format-wifi": "<span color='#cfcfd2'>{icon}</span> {essid}",
+    "format-ethernet": "<span color='#cfcfd2'>󰈀</span> wired",
+    "format-disconnected": "<span color='#cfcfd2'>󰤮</span> offline",
+    "tooltip-format-wifi": "{essid} · {signalStrength}%\n{ifname} · {ipaddr}\n{frequency} GHz",
+    "tooltip-format-ethernet": "{ifname} · {ipaddr}",
+    "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh wifi",
+    "on-click-middle": "$HOME/.config/sway/waybar/scripts/popup.sh netspeed --test",
+    "on-click-right": "nm-connection-editor"
+  },
+
+  "bluetooth": {
+    "format": "<span color='#cfcfd2'>󰂯</span> {status}",
+    "format-connected": "<span color='#cfcfd2'>󰂱</span> {device_alias}",
+    "format-disabled": "<span color='#cfcfd2'>󰂲</span> off",
+    "format-off": "<span color='#cfcfd2'>󰂲</span> off",
+    "tooltip-format": "{controller_alias}\t{controller_address}",
+    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\nConnected: {device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh bluetooth",
+    "on-click-right": "bluetoothctl power toggle"
+  },
+
+  "cpu": {
+    "format": "<span color='#cfcfd2'>󰻠</span> {usage}%",
+    "tooltip-format": "CPU {usage}% · click for btop",
+    "on-click": "kitty -o font_size=10.5 -o background_opacity=0.97 -o window_padding_width=10 --title btop -e btop"
+  },
+
+  "memory": {
+    "format": "<span color='#cfcfd2'>󰍛</span> {percentage}%",
+    "tooltip-format": "Memory {used:0.1f}G / {total:0.1f}G · click for btop",
+    "on-click": "kitty -o font_size=10.5 -o background_opacity=0.97 -o window_padding_width=10 --title btop -e btop"
+  },
+
+  "custom/gpu": {
+    "exec": "python3 $HOME/.config/sway/waybar/scripts/gpu-status.py",
+    "return-type": "json",
+    "interval": 15,
+    "tooltip": true
+  },
+
+  "power-profiles-daemon": {
+    "format": "<span color='#cfcfd2'>{icon}</span>",
+    "tooltip-format": "Power profile: {profile}\npower-saver = 60 Hz · no blur · max battery\nClick to cycle",
+    "tooltip": true,
+    "format-icons": {
+      "default": "󰾅",
+      "performance": "󰓅",
+      "balanced": "󰾅",
+      "power-saver": "󰌪"
+    }
+  },
+
+  "battery": {
+    "bat": "BAT0",
+    "adapter": "ADP1",
+    "interval": 30,
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "<span color='#cfcfd2'>{icon}</span> {capacity}%",
+    "format-charging": "<span color='#cfcfd2'>󱐋 {icon}</span> {capacity}%",
+    "format-plugged": "<span color='#cfcfd2'>󰚥</span> {capacity}%",
+    "format-full": "<span color='#cfcfd2'>󰁹</span> {capacity}%",
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "tooltip-format": "{timeTo} · {capacity}%"
+  },
+
+  "clock": {
+    "format": "<span color='#cfcfd2'>󰥔</span> {:%a %d %b  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh calendar",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "left",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#cfcfd2'><b>{}</b></span>",
+        "weekdays": "<span color='#55555a'><b>{}</b></span>",
+        "weeks": "<span color='#3e3e42'>{:%V}</span>",
+        "days": "<span color='#a8a8ad'>{}</span>",
+        "today": "<span color='#ffffff'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": {
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+  },
+  "custom/power": {
+    "format": "<span color='#cfcfd2'>󰐥</span>",
+    "tooltip": true,
+    "tooltip-format": "Power menu · Lock, Logout, Sleep, Reboot, Shutdown",
+    "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh power",
+    "on-click-right": "$HOME/.config/sway/lock.sh"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "show_claude": true,
+  "show_codex": true,
+  "warn_percent": 20,
+  "critical_percent": 5,
+  "notifications": true,
+  "stale_after_minutes": 180,
+  "tick_seconds": 10,
+  "claude_live": true,
+  "antigravity_live": true
+}

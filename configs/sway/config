@@ -25,8 +25,8 @@ set $up k
 default_border pixel 2
 default_floating_border pixel 2
 titlebar_padding 8 4
-gaps inner 8
-gaps outer 10
+gaps inner 5
+gaps outer 0
 smart_gaps off
 font pango:JetBrainsMono Nerd Font 10
 
@@ -78,6 +78,13 @@ exec wl-paste --type text --watch cliphist store
 exec wl-paste --type image --watch cliphist store
 exec_always sh -c 'pkill -x swayidle || true; exec /home/ravi/.config/sway/idle.sh'
 exec_always /home/ravi/.config/sway/power-mode.sh --watch
+# A reload re-applies swayfx.conf (blur/shadows on): put power-saver back.
+exec_always /home/ravi/.config/sway/power-mode.sh --reapply
+# Password prompts for polkit (hotspot start, nm-connection-editor, ...).
+exec /usr/lib/polkit-kde-authentication-agent-1
+# Stops this session's background scripts on logout so they can't linger and
+# block the next login's copies.
+exec_always /home/ravi/.config/sway/session-cleanup.sh
 exec_always python3 /home/ravi/.config/sway/wifi-smart-switch.py
 # Volume OSD bar. NOT wob: wob has no rounded-corner support at all, and
 # swayfx can't round a layer-shell surface's own content either (only its
@@ -96,8 +103,6 @@ exec_always /home/ravi/.config/sway/workspace-renumber-daemon.sh
 # Hyprland-style dwindle: each new window splits along the focused window's
 # longer side (wide -> side by side, tall -> stacked). Single instance via lock.
 exec_always python3 /home/ravi/.config/sway/autotiling.py
-# Minimal fade-in animation on new windows and workspace switches (single instance).
-exec_always python3 /home/ravi/.config/sway/animations.py
 # OpenWhispr state for the bar button (listening/ready/off). Runs OUTSIDE
 # waybar: waybar's tray is the StatusNotifierWatcher, so asking it from the
 # bar's own image-module exec would deadlock the bar.
@@ -106,7 +111,7 @@ exec_always python3 /home/ravi/.config/sway/waybar/scripts/openwhispr-ctl.py wat
 # popup without ~0.3 s of Python/GTK start-up (scripts/popup.sh; one lock each).
 # AI usage popup (Claude/Codex limits) pre-started for an instant open
 exec_always $HOME/.local/bin/ai-usage-popup --serve
-exec_always sh -c 'for p in wifi bluetooth volume calendar hotspot wallpaper notifications media; do python3 "$HOME/.config/sway/waybar/$p-popup/${p}_popup.py" --serve & done' 
+exec_always sh -c 'for p in wifi bluetooth volume calendar hotspot wallpaper notifications media power; do python3 "$HOME/.config/sway/waybar/$p-popup/${p}_popup.py" --serve & done' 
 
 ### TERMINAL
 bindsym $mod+Return exec $term
@@ -126,6 +131,7 @@ bindsym $mod+l exec /home/ravi/.config/sway/lock.sh
 bindsym $mod+Ctrl+l exec /home/ravi/.config/sway/lock.sh
 bindsym $mod+Escape exec /home/ravi/.config/sway/lock.sh
 bindsym $mod+Shift+Escape exec /home/ravi/.config/sway/power-menu.sh
+bindsym $mod+p exec $HOME/.config/sway/waybar/scripts/popup.sh power
 
 ### LID SWITCH
 # Flush external USB SSD and turn off display on lid close while logind
@@ -169,7 +175,7 @@ bindsym Ctrl+Print exec /home/ravi/.config/sway/screenshot.sh clip
 bindsym $mod+Shift+s exec /home/ravi/.config/sway/screenshot.sh area-copy
 ### CUSTOM APP BINDINGS
 bindsym $mod+b exec firefox
-bindsym $mod+e exec env GTK_THEME=Adwaita:dark thunar   # file manager, neutral dark GTK (KDE settings.ini says light Breeze)
+bindsym $mod+e exec env GTK_THEME=Breeze-Dark thunar
 bindsym $mod+Shift+m exec thunderbird  # email client
 bindsym $mod+Shift+v exec code         # VS Code
 bindsym $mod+Shift+d exec discord      # or any app
@@ -210,6 +216,9 @@ bindsym $mod+v exec sh -c '/home/ravi/.config/sway/clipboard-popup.sh'
 bindsym $mod+t exec kitty --title fastfetch-popup -o font_size=11.5 -o window_padding_width=12 -e sh -c 'fastfetch; exec zsh'
 for_window [app_id="kitty" title="fastfetch-popup"] floating enable, resize set 900 490, move position center
 
+### SPEEDOMETER POPUP
+bindsym $mod+Shift+t exec $HOME/.config/sway/waybar/scripts/popup.sh netspeed --test
+
 
 ### FLOATING
 bindsym $mod+Shift+space floating toggle
@@ -227,6 +236,29 @@ for_window [app_id="wofi"] floating enable, border pixel 0, sticky enable, move 
 # waybar on-click windows: float them under the modules instead of tiling
 for_window [app_id="kitty" title="btop"] floating enable, resize set 1100 700, move position center
 for_window [app_id="kitty" title="Calendar"] floating enable, resize set 520 400, move absolute position 1390 48
+
+### DIALOGS & PROGRESS POPUPS (float instead of tiling)
+for_window [window_type="dialog"] floating enable, move position center
+for_window [window_type="utility"] floating enable
+for_window [window_type="toolbar"] floating enable
+for_window [window_type="splash"] floating enable, move position center
+for_window [window_type="menu"] floating enable
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="bubble"] floating enable
+for_window [window_role="task_dialog"] floating enable
+for_window [window_role="Preferences"] floating enable
+for_window [window_role="About"] floating enable
+
+# Thunar file progress & modal dialogs (Wayland reports window_type=null)
+for_window [app_id="thunar" title="^File Operation Progress$"] floating enable, resize set 480 170, move position center
+for_window [app_id="thunar" title="^(Confirm to replace files|Attention|Rename|Create New Folder|Create Document|.* - Properties|File Manager Preferences|Configure Columns)"] floating enable, move position center
+
+# Generic file transfers, pickers, auth prompts, and utility popups
+for_window [title="(?i)^(File Operation Progress|Copying .*|Moving .*|Deleting .*|Extracting .*|Compressing .*|Confirm .*|Open File.*|Save File.*|Save As.*|Choose File.*|Select Folder.*|Select File.*|Authentication Required)$"] floating enable, move position center
+for_window [app_id="^xdg-desktop-portal-"] floating enable, resize set 900 620, move position center
+for_window [app_id="^(pavucontrol|nm-connection-editor|blueman-manager|polkit-gnome-authentication-agent-1|lxqt-policykit-agent|org\.kde\.polkit-kde-authentication-agent-1)$"] floating enable, move position center
+for_window [app_id="^(org\.gnome\.Calculator|gnome-calculator|galculator|qalculate-gtk)$"] floating enable, move position center
+for_window [title="^Picture-in-Picture$"] floating enable, sticky enable
 
 
 
@@ -283,7 +315,9 @@ include /home/ravi/.config/sway/swayfx.conf
 # include is non-fatal, so this line is inert until that runs.
 include /home/ravi/.config/sway/nvidia.conf
 
-output eDP-1 max_render_time 1
+# Keep max_render_time off: "1" left only 1 ms to draw a frame, so the 144 Hz
+# panel ran at 72 fps (measured with es2gears_wayland).
+output eDP-1 max_render_time off
 
 # Jump directly to activating window (e.g. clicking a notification)
 focus_on_window_activation focus

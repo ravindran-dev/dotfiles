@@ -1,0 +1,254 @@
+/* GRAPHITE center popup: current window info + notification center. */
+window.wifi-popup {
+  background: transparent;
+}
+
+box.wifi-popup-panel {
+  background-color: #111112;
+  border-radius: 14px;
+  border: 1px solid rgba(138, 138, 144, 0.85);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.08),
+    0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.wifi-popup * {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  color: #cfcfd2;
+}
+
+.wifi-popup list,
+.wifi-popup row,
+.wifi-popup scrolledwindow,
+.wifi-popup viewport,
+.wifi-popup undershoot,
+.wifi-popup overshoot {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+}
+
+.notif-panel {
+  min-width: 380px;
+  padding-bottom: 10px;
+}
+
+.win-section {
+  margin: 12px 12px 8px 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+label.win-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #a8a8ad;
+}
+label.win-app {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+label.win-title {
+  font-size: 12.5px;
+  color: #e4e4e6;
+}
+label.win-meta {
+  font-size: 11px;
+  color: #a8a8ad;
+}
+
+.wifi-header {
+  padding: 6px 14px 6px 14px;
+}
+
+.wifi-header label.title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+button.notif-icon-btn {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 6px;
+  border-radius: 8px;
+  border: none;
+  box-shadow: none;
+  background-image: none;
+  background-color: transparent;
+}
+button.notif-icon-btn label {
+  font-size: 14px;
+  color: #8a8a90;
+}
+button.notif-icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+button.notif-icon-btn:hover label {
+  color: #e4e4e6;
+}
+button.notif-icon-btn.active {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+button.notif-icon-btn.active label {
+  color: #e4e4e6;
+}
+
+.notif-sep {
+  background-color: rgba(255, 255, 255, 0.06);
+  min-height: 1px;
+  margin: 2px 14px 4px 14px;
+}
+
+.notif-list {
+  padding: 2px 12px;
+}
+
+.notif-card {
+  background-color: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin: 3px 0;
+}
+.notif-card.critical {
+  background-color: rgba(255, 255, 255, 0.075);
+  border-color: rgba(207, 207, 210, 0.35);
+}
+.notif-card.history {
+  opacity: 1.0;
+}
+
+label.notif-app {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #cfcfd2;
+}
+label.notif-summary {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+label.notif-body {
+  font-size: 12px;
+  color: #d7d7da;
+}
+label.notif-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: #cfcfd2;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+button.notif-dismiss {
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+}
+button.notif-dismiss label {
+  font-size: 12px;
+  color: #55555a;
+}
+button.notif-dismiss:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+button.notif-dismiss:hover label {
+  color: #e4e4e6;
+}
+
+label.notif-empty {
+  padding: 22px 12px;
+  font-size: 12px;
+  color: #7d7d83;
+}
+
+/* ---- Dynamic Island Media Controls ------------------------------------ */
+box.media-island {
+  padding: 9px 11px;
+  border-radius: 14px;
+  background-color: rgba(8, 8, 10, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.05);
+}
+label.media-dot { font-size: 8px; color: #7d7d85; }
+label.media-dot.is-playing { color: #4ade80; }
+label.media-dot.is-paused { color: #e0b14f; }
+label.media-kicker { font-size: 9.5px; font-weight: 700; color: #9a9aa2; }
+label.media-title { font-size: 12.5px; font-weight: 700; color: #ffffff; }
+label.media-artist { font-size: 11px; color: #a8a8b0; }
+label.media-time { font-size: 9.5px; color: #8e8e96; }
+
+button.media-ctrl-btn {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-image: none;
+  box-shadow: none;
+  background-color: rgba(255, 255, 255, 0.05);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+button.media-ctrl-btn label { font-size: 12.5px; color: #d8d8de; }
+button.media-ctrl-btn:hover { background-color: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.18); }
+button.media-ctrl-btn:hover label { color: #ffffff; }
+button.media-ctrl-btn.media-play-btn { background-color: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.18); }
+button.media-ctrl-btn.media-play-btn label { color: #ffffff; }
+button.media-ctrl-btn:disabled { opacity: 0.35; }
+
+scale.media-scale {
+  padding: 6px 0;
+}
+scale.media-scale,
+scale.media-scale trough,
+scale.media-scale highlight,
+scale.media-scale slider {
+  border: none;
+  background-image: none;
+  box-shadow: none;
+  outline: none;
+}
+scale.media-scale trough {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  min-height: 4px;
+}
+scale.media-scale highlight {
+  background-color: #f0f0f4;
+  border-radius: 999px;
+  min-height: 4px;
+}
+scale.media-scale slider {
+  background-color: #ffffff;
+  border-radius: 999px;
+  min-width: 12px;
+  min-height: 12px;
+  margin: -4px 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+
+button.notif-open-btn {
+  padding: 0;
+  margin: 0;
+  border: none;
+  box-shadow: none;
+  background-image: none;
+  background-color: transparent;
+}
+button.notif-open-btn:hover {
+  background-color: transparent;
+}
+box.notif-card:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+}
