@@ -181,27 +181,47 @@ source ~/.zshrc
 
 ---
 
-## Author — Ravindran S
+## Author & Connect
 
-> Developer · ML Enthusiast · Neovim Customizer · Linux Power User
+<div align="center">
 
-Hi, I'm **Ravindran S**, an engineering student passionate about:
+<a href="https://github.com/ravindran-dev">
+  <img src="https://github.com/ravindran-dev.png?size=160" width="92" height="92" alt="Ravindran S" />
+</a>
 
-- **Linux & System Engineering**
-- **AIML** (Artificial Intelligence & Machine Learning)
-- **Full-stack Web Development**
-- **Hackathon-grade Project Development**
+### Ravindran S
 
-`R NVIM` is my personal Neovim distribution — built to be fast, minimal, and productive.
+<strong>Software Development Engineer</strong> · <strong>Systems, Edge AI &amp; Linux Craft</strong><br />
+<sub>Engineering sub-1 GFLOP Edge AI models, low-level Linux systems, and keyboard-first Wayland environments.</sub>
 
-## Connect
+<br /><br />
 
-| Channel | Link |
-| --- | --- |
-| **GitHub** | [github.com/ravindran-dev](https://github.com/ravindran-dev) |
-| **LinkedIn** | [linkedin.com/in/ravindran-s-982702327](https://www.linkedin.com/in/ravindran-s-982702327) |
-| **Portfolio** | [ravindran-dev.github.io](https://ravindran-dev.github.io) |
-| **Email** | [ravindrans.dev@gmail.com](mailto:ravindrans.dev@gmail.com) |
+<a href="https://ravindran-dev.github.io">
+  <img src="https://img.shields.io/badge/Portfolio-ravindran--dev.github.io-B8F53D?style=for-the-badge&logo=vercel&logoColor=090B0E" alt="Portfolio" />
+</a>
+<a href="https://github.com/ravindran-dev">
+  <img src="https://img.shields.io/badge/GitHub-@ravindran--dev-181D24?style=for-the-badge&logo=github&logoColor=F4F6F8" alt="GitHub" />
+</a>
+<a href="https://www.linkedin.com/in/ravindran-s-982702327">
+  <img src="https://img.shields.io/badge/LinkedIn-Ravindran%20S-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+</a>
+<a href="https://leetcode.com/u/ravindrans_dev/">
+  <img src="https://img.shields.io/badge/LeetCode-ravindrans__dev-FFA116?style=for-the-badge&logo=leetcode&logoColor=090B0E" alt="LeetCode" />
+</a>
+<a href="mailto:ravindrans.dev@gmail.com">
+  <img src="https://img.shields.io/badge/Email-ravindrans.dev@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+</a>
+
+<br /><br />
+
+| Domain | Focus |
+| :---: | :--- |
+| **Linux &amp; Systems** | Wayland compositors, desktop tooling, Arch provisioning &amp; kernel-level security |
+| **Edge AI &amp; ML** | Sub-1 GFLOP vision models, local LLM agents &amp; offline inference runtimes |
+| **Full-Stack** | FastAPI, TypeScript / Next.js, native Kotlin &amp; hackathon-grade product builds |
+| **Neovim (`R NVIM`)** | Minimal, fast, keyboard-first personal Neovim distribution |
+
+</div>
 
 ---
 
