@@ -175,10 +175,10 @@ notify_long_command() {
   (( SECONDS > 10 )) || return
   command_text=$(fc -ln -1 | sed -E "s/^[[:space:]]+//; s/[[:space:]]+/ /g")
   if (( command_status == 0 )); then
-    notify-send -a "zsh" -i terminal "✓ Done · ${SECONDS}s" "$command_text"
+    notify-send -a "zsh" -i utilities-terminal "Done · ${SECONDS}s" "$command_text"
     canberra-gtk-play -f /usr/share/sounds/oxygen/stereo/completion-success.ogg >/dev/null 2>&1 &!
   else
-    notify-send -a "zsh" -i dialog-error "✗ Exit ${command_status} · ${SECONDS}s" "$command_text"
+    notify-send -a "zsh" -i dialog-warning "Exit ${command_status} · ${SECONDS}s" "$command_text"
     canberra-gtk-play -f /usr/share/sounds/oxygen/stereo/message-connectivity-error.ogg >/dev/null 2>&1 &!
   fi
 }
