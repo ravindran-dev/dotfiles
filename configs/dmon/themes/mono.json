@@ -1,0 +1,29 @@
+{
+  "id": "mono",
+  "name": "Dmon Mono",
+  "mode": "dark",
+  "description": "Monochrome minimalism: hierarchy by luminance only (the former GRAPHITE look).",
+  "glass": 0.78,
+  "colors": {
+    "bg0": "#0A0A0B",
+    "bg1": "#111112",
+    "surface": "#1A1A1C",
+    "elevated": "#222225",
+    "border": "#2E2E31",
+    "faint": "#55555A",
+    "fg": "#E4E4E6",
+    "fg2": "#A8A8AD",
+    "fg3": "#9A9A9E",
+    "accent": "#CFCFD2",
+    "accent_hover": "#E4E4E6",
+    "on_accent": "#0A0A0B",
+    "success": "#CFCFD2",
+    "warning": "#E4E4E6",
+    "error": "#E4E4E6",
+    "info": "#A8A8AD",
+    "magenta": "#BCBCC0",
+    "cyan": "#A8A8AD",
+    "overlay": "#FFFFFF",
+    "shadow": "#000000"
+  }
+}

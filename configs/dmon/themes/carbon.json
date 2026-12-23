@@ -1,0 +1,30 @@
+{
+  "id": "carbon",
+  "name": "Dmon Carbon",
+  "mode": "dark",
+  "description": "Neutral charcoal with an electric-blue accent.",
+  "glass": 0.78,
+  "wallpaper": ["#07090F", "#17304F", "#4F83C4", "#D3E5FF"],
+  "colors": {
+    "bg0": "#161616",
+    "bg1": "#1E1E1E",
+    "surface": "#262626",
+    "elevated": "#333333",
+    "border": "#454545",
+    "faint": "#6B6B6B",
+    "fg": "#F4F4F4",
+    "fg2": "#C6C6C6",
+    "fg3": "#AEAEAE",
+    "accent": "#4F9DFF",
+    "accent_hover": "#7DB6FF",
+    "on_accent": "#03101F",
+    "success": "#48D597",
+    "warning": "#F5C451",
+    "error": "#F87171",
+    "info": "#8FC2FF",
+    "magenta": "#C49BFF",
+    "cyan": "#5FD7E6",
+    "overlay": "#FFFFFF",
+    "shadow": "#000000"
+  }
+}

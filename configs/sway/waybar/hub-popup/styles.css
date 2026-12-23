@@ -1,0 +1,604 @@
+@import url("dmon-colors.css");
+
+window.dmon-hub-window,
+.hub-scroll,
+.hub-scroll viewport {
+  background: transparent;
+}
+
+.hub {
+  background: transparent;
+  border: none;
+  border-radius: 28px;
+  color: @fg;
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+  font-size: 13.5px;
+}
+
+.hub label {
+  color: @fg;
+}
+
+.hub .secondary,
+.hub .section-title {
+  color: @fg2;
+}
+
+.hub .heading {
+  font-size: 15px;
+  font-weight: 700;
+  color: @fg;
+}
+
+.hub .secondary {
+  font-size: 12px;
+}
+
+.hub .section-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+}
+
+.hub-search {
+  background: alpha(@surface, 0.94);
+  color: @fg;
+  border: 1px solid alpha(@accent, 0.55);
+  border-radius: 999px;
+  padding: 12px 18px;
+  min-height: 28px;
+  font-size: 14px;
+  caret-color: @accent;
+  box-shadow: 0 0 14px alpha(@accent, 0.14);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.hub-search:focus {
+  border-color: @accent;
+  outline: none;
+  box-shadow: 0 0 18px alpha(@accent, 0.24);
+}
+
+.hub-search image { color: @fg2; }
+.hub-search placeholder { color: @fg3; opacity: 1; }
+
+.hub-search selection {
+  background: @accent;
+  color: @on_accent;
+}
+
+.hub-scroll scrollbar {
+  background: transparent;
+  border: none;
+}
+
+.hub-scroll scrollbar slider {
+  background: alpha(@fg2, 0.28);
+  border-radius: 999px;
+  min-width: 4px;
+  min-height: 24px;
+}
+
+.hub-scroll scrollbar slider:hover {
+  background: alpha(@fg2, 0.48);
+}
+
+.hub button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: @fg;
+  padding: 6px 10px;
+  text-shadow: none;
+  box-shadow: none;
+  outline: none;
+  transition: background-color 110ms ease, border-color 110ms ease, color 110ms ease;
+}
+
+.hub button:hover {
+  background: alpha(@elevated, 0.65);
+  color: @fg;
+}
+
+.hub button:focus {
+  outline: 1px solid @accent;
+  outline-offset: -2px;
+}
+
+.hub button:disabled {
+  opacity: 0.45;
+}
+
+/* 2-column grid of cards */
+.hub button.hub-item {
+  background: alpha(@surface, 0.46);
+  border: 1px solid alpha(@overlay, 0.05);
+  border-radius: 18px;
+  padding: 9px 12px;
+}
+
+.hub button.hub-item .glyph {
+  min-width: 46px;
+  min-height: 46px;
+  border-radius: 14px;
+  background: alpha(@elevated, 0.82);
+}
+
+.hub button.hub-item .item-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hub button.hub-item .item-detail {
+  color: @fg3;
+  font-size: 11px;
+}
+
+.hub button.hub-item:hover {
+  background: alpha(@elevated, 0.55);
+}
+
+.hub button.hub-item.is-selected,
+.hub button.hub-item.is-selected:hover,
+.hub button.hub-item.is-selected:focus {
+  background: alpha(@accent, 0.11);
+  border-color: alpha(@accent, 0.8);
+  box-shadow: 0 0 14px alpha(@accent, 0.16);
+}
+
+.hub button.hub-item.is-selected .glyph {
+  background: alpha(@accent, 0.18);
+}
+
+.hub button.hub-item.is-selected .item-detail {
+  color: @fg2;
+}
+
+.hub .workspace-heading .page-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hub .workspace-keys,
+.hub .workspace-count,
+.hub .workspace-detail {
+  color: @fg2;
+  font-size: 11px;
+}
+
+.hub .workspace-group {
+  background-color: @surface;
+  border: 1px solid @border;
+  border-radius: 14px;
+  padding: 5px;
+}
+
+.hub .workspace-group.workspace-current {
+  border-color: alpha(@accent, 0.6);
+}
+
+.hub button.workspace-row,
+.hub .workspace-header-label {
+  border-radius: 9px;
+  padding: 5px 9px;
+  min-height: 27px;
+}
+
+.hub button.workspace-header,
+.hub .workspace-header-label {
+  background-color: @elevated;
+  font-weight: 700;
+}
+
+.hub button.workspace-window {
+  margin-left: 10px;
+}
+
+.hub .workspace-title {
+  color: @fg;
+  font-size: 13px;
+}
+
+.hub .workspace-badge {
+  background-color: @accent;
+  border-radius: 9px;
+  color: @on_accent;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+}
+
+.hub button.workspace-row:hover {
+  background-color: @elevated;
+  border-color: @faint;
+}
+
+.hub button.workspace-row.is-selected {
+  background-color: mix(@surface, @accent, 0.14);
+  border-color: @accent;
+}
+
+/* Dashboard frame */
+.hub .hub-body { padding: 24px 24px 22px; }
+.hub .brand { font-size: 25px; font-weight: 700; }
+.hub .tagline { color: @fg2; font-size: 13px; }
+
+.hub .super-chip,
+.hub button.round {
+  background: alpha(@elevated, 0.7);
+  border: 1px solid alpha(@overlay, 0.07);
+  border-radius: 999px;
+}
+.hub .super-chip { padding: 11px 18px; }
+.hub button.round { min-width: 44px; min-height: 44px; padding: 0; }
+.hub button.round-flat { min-width: 34px; min-height: 34px; padding: 0; border-radius: 999px; }
+
+.hub .key-chip {
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: alpha(@elevated, 0.9);
+  color: @fg2;
+  font-size: 11px;
+}
+
+/* Sidebar */
+.hub button.nav { padding: 11px 16px; border-radius: 14px; }
+.hub button.nav .nav-label { color: @fg2; }
+.hub button.nav.is-active,
+.hub button.nav.is-active:hover {
+  background: @accent;
+  box-shadow: 0 0 14px alpha(@accent, 0.28);
+}
+.hub button.nav.is-active .nav-label { color: @on_accent; font-weight: 700; }
+
+.hub .user-card,
+.hub .card {
+  background: alpha(@surface, 0.55);
+  border: 1px solid alpha(@overlay, 0.08);
+  border-radius: 18px;
+}
+.hub .user-card { padding: 10px 8px; }
+.hub .card { padding: 14px 14px 12px; }
+.hub .avatar {
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: 999px;
+  border: 2px solid @accent;
+  background: @elevated;
+  font-weight: 700;
+}
+.hub .user-name { font-weight: 700; font-size: 13px; }
+.hub button.account { padding: 0 2px; background: transparent; border-color: transparent; border-radius: 12px; }
+.hub button.account:hover,
+.hub button.account:focus { background: alpha(@overlay, 0.07); }
+.hub button.event-chip {
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: alpha(@elevated, 0.7);
+  border: 1px solid alpha(@overlay, 0.07);
+}
+.hub .card-title { font-weight: 700; }
+.hub button.link { padding: 2px 8px; }
+
+/* Pinned tiles */
+.hub button.tile { padding: 6px 2px; border-radius: 16px; }
+.hub button.tile .tile-icon {
+  min-width: 64px;
+  min-height: 64px;
+  border-radius: 17px;
+  background: alpha(@elevated, 0.72);
+  border: 1px solid alpha(@overlay, 0.05);
+}
+.hub button.tile.add .tile-icon { border: 1px dashed alpha(@fg2, 0.45); background: transparent; }
+.hub button.tile .tile-name { font-size: 11.5px; }
+.hub button.tile.is-selected {
+  background: alpha(@accent, 0.1);
+  border-color: alpha(@accent, 0.8);
+}
+
+/* Recent files and meters */
+.hub button.file-row { padding: 5px 6px; }
+.hub .file-icon {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 11px;
+  background: alpha(@elevated, 0.72);
+}
+.hub .file-name { font-size: 12px; }
+.hub .meter-value { font-size: 11.5px; }
+/* Sub-page rows and buttons */
+.hub button.hub-row {
+  background: alpha(@surface, 0.55);
+  border: 1px solid alpha(@hub_border, 0.45);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+
+.hub button.hub-row:hover,
+.hub button.hub-row:focus {
+  background: alpha(@elevated, 0.85);
+  border-color: @accent;
+}
+
+.hub button.theme-row {
+  background: @surface;
+  border-color: alpha(@hub_border, 0.82);
+}
+
+.hub button.theme-row:hover,
+.hub button.theme-row:focus {
+  background: @elevated;
+  border-color: @accent;
+}
+
+.hub button.theme-row.theme-current {
+  background: mix(@surface, @elevated, 0.55);
+  border-color: alpha(@accent, 0.72);
+}
+
+.hub .theme-badge {
+  background: @accent;
+  border-radius: 8px;
+  padding: 4px 7px;
+}
+
+.hub .theme-badge label {
+  color: @on_accent;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hub button.pin-star {
+  border-radius: 999px;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 4px;
+}
+
+.hub .icon-chip {
+  border-radius: 8px;
+  background: alpha(@surface, 0.85);
+  padding: 6px;
+}
+
+.hub image.lime { color: @accent; }
+.hub image.amber { color: @warning; }
+.hub image.blue { color: @info; }
+.hub image.violet { color: @magenta; }
+.hub image.mint { color: @success; }
+.hub image.danger, .hub .error { color: @error; }
+
+.hub button.primary {
+  background: @accent;
+  color: @on_accent;
+  border-radius: 999px;
+  padding: 7px 18px;
+  font-weight: 600;
+}
+
+.hub button.primary:hover {
+  background: @accent_hover;
+}
+
+.hub button.danger {
+  background: @error;
+  color: @bg0;
+  border-radius: 999px;
+  padding: 7px 18px;
+  font-weight: 600;
+}
+
+.hub-window-reduced button,
+.hub-window-reduced .hub-search,
+.hub-palette-switch button,
+.hub-palette-switch .hub-search {
+  transition: none;
+}
+
+.hub button.danger label { color: @bg0; }
+
+/* Google account page: inline task / event entries */
+.hub entry.account-entry {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid alpha(@border, 0.9);
+  background: alpha(@surface, 0.7);
+  box-shadow: none;
+  color: @fg;
+  caret-color: @accent;
+}
+.hub entry.account-entry:focus { border-color: alpha(@accent, 0.7); }
+
+/* ---------------------------------------------------------- Google account dashboard */
+.hub .acct-hero {
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid alpha(@overlay, 0.07);
+  background-image: linear-gradient(135deg, alpha(@elevated, 0.92), alpha(@surface, 0.55));
+}
+.hub .acct-name { font-size: 18px; font-weight: 700; }
+.hub .acct-avatar {
+  min-width: 58px; min-height: 58px; border-radius: 999px;
+  background: @elevated; font-size: 22px; font-weight: 700;
+}
+.hub .acct-pill {
+  padding: 3px 11px; border-radius: 999px; font-size: 11.5px;
+  background: alpha(@overlay, 0.07); color: @fg2;
+}
+.hub .acct-pill.busy { background: alpha(@accent, 0.9); color: @on_accent; }
+.hub button.acct-join {
+  background: @accent; border-radius: 14px; padding: 8px 16px;
+}
+.hub button.acct-join label { color: @on_accent; font-weight: 700; }
+.hub button.acct-join:hover { background: @accent_hover; }
+.hub button.acct-stat {
+  padding: 10px 12px; border-radius: 16px;
+  background: alpha(@bg0, 0.35); border: 1px solid alpha(@overlay, 0.05);
+}
+.hub button.acct-stat:hover { background: alpha(@overlay, 0.08); border-color: alpha(@overlay, 0.12); }
+.hub .acct-stat-value { font-size: 19px; font-weight: 800; }
+.hub .acct-stat-caption { font-size: 11px; color: @fg3; }
+
+.hub .acct-tabs { padding: 2px 0; }
+.hub button.acct-tab {
+  padding: 5px 14px; border-radius: 999px;
+  background: alpha(@surface, 0.55); border: 1px solid alpha(@overlay, 0.05);
+}
+.hub button.acct-tab label { font-size: 12px; font-weight: 600; color: @fg2; }
+.hub button.acct-tab:hover label { color: @fg; }
+.hub button.acct-tab.active { background: @accent; border-color: @accent; }
+.hub button.acct-tab.active label { color: @on_accent; }
+
+.hub .acct-card {
+  padding: 12px; border-radius: 20px;
+  background: alpha(@surface, 0.5); border: 1px solid alpha(@overlay, 0.05);
+}
+.hub .acct-section { font-size: 13px; font-weight: 700; margin-top: 4px; }
+.hub button.acct-more { padding: 2px 8px; border-radius: 999px; }
+.hub .acct-link { font-size: 11.5px; color: @fg2; }
+.hub .acct-item-title { font-size: 12.5px; font-weight: 600; }
+.hub .acct-item-meta { font-size: 11px; color: @fg3; }
+.hub button.acct-line { padding: 7px 8px; border-radius: 12px; }
+.hub button.acct-line:hover { background: alpha(@overlay, 0.07); }
+.hub .acct-chip {
+  padding: 1px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
+  background: alpha(@overlay, 0.08); color: @fg2;
+}
+.hub .acct-chip.live { background: @accent; color: @on_accent; }
+.hub .acct-letter {
+  min-width: 34px; min-height: 34px; border-radius: 999px;
+  background: @elevated; font-weight: 800; font-size: 14px;
+}
+
+.hub button.acct-video { padding: 6px; border-radius: 18px; }
+.hub button.acct-video:hover { background: alpha(@overlay, 0.07); }
+.hub .acct-thumb { border-radius: 12px; background: alpha(@elevated, 0.9); }
+.hub .acct-vtitle { font-size: 12.5px; font-weight: 600; }
+
+.hub button.acct-tile {
+  padding: 9px 10px; border-radius: 16px;
+  background: alpha(@surface, 0.5); border: 1px solid alpha(@overlay, 0.05);
+}
+.hub button.acct-tile:hover { background: alpha(@overlay, 0.08); }
+.hub button.acct-banner {
+  padding: 14px 16px; border-radius: 20px;
+  background-image: linear-gradient(90deg, alpha(@elevated, 0.95), alpha(@surface, 0.4));
+  border: 1px solid alpha(@overlay, 0.06);
+}
+.hub button.acct-wide { padding: 9px; border-radius: 14px; background: alpha(@surface, 0.55); }
+.hub .acct-big { font-size: 30px; font-weight: 800; }
+.hub .acct-switch-row { padding: 6px 8px; }
+.hub switch { border-radius: 999px; background: alpha(@overlay, 0.1); border: none; }
+.hub switch:checked { background: @accent; }
+.hub switch slider { border-radius: 999px; background: @fg; min-width: 20px; min-height: 20px; border: none; }
+.hub switch:checked slider { background: @on_accent; }
+
+.hub .settings-panel {
+  background: alpha(@surface, 0.52);
+  border: 1px solid alpha(@border, 0.72);
+  border-radius: 14px;
+  padding: 4px;
+}
+.hub .settings-panel list,
+.hub .settings-panel row,
+.hub .settings-panel viewport,
+.hub .settings-panel scrolledwindow {
+  background: transparent;
+  border: none;
+}
+.hub .settings-panel .wifi-header { padding: 10px 14px; }
+.hub .settings-panel .title { font-weight: 700; }
+.hub .settings-panel .wifi-section-label { padding: 8px 14px 4px; color: @fg2; font-size: 11px; }
+.hub .settings-panel .wifi-separator { min-height: 1px; margin: 3px 8px; background: alpha(@overlay, 0.1); }
+.hub .settings-panel .wifi-row,
+.hub .settings-panel .wifi-settings-row { border-radius: 8px; margin: 1px 6px; padding: 6px 10px; }
+.hub .settings-panel .wifi-row:focus,
+.hub .settings-panel .wifi-row:hover,
+.hub .settings-panel .wifi-settings-row:focus,
+.hub .settings-panel .wifi-settings-row:hover { background: alpha(@overlay, 0.07); }
+.hub .settings-panel .ssid.connected,
+.hub .settings-panel .hs-feedback { color: @accent; }
+.hub .settings-panel .hs-value,
+.hub .settings-panel .hs-chevron { color: @fg2; }
+.hub .settings-panel .hs-small,
+.hub .settings-panel .hs-hint,
+.hub .settings-panel .hs-impact { color: @fg2; font-size: 11px; }
+.hub .settings-panel .hs-impact,
+.hub .settings-panel .hs-empty,
+.hub .settings-panel .hs-error,
+.hub .settings-panel .hs-feedback { margin: 0 14px 8px; }
+.hub .settings-panel .hs-error,
+.hub .settings-panel .hs-invalid { color: @error; }
+.hub .settings-panel .hs-details,
+.hub .settings-panel .hs-editor,
+.hub .settings-panel .hs-radio { background: alpha(@overlay, 0.055); border-radius: 8px; padding: 10px; }
+.hub .settings-panel .hs-details,
+.hub .settings-panel .hs-editor { margin: 3px 14px 7px; }
+.hub .settings-panel .hs-settings { padding: 8px 14px 12px; }
+.hub .settings-panel button.hs-btn,
+.hub .settings-panel button.hs-icon-btn,
+.hub .settings-panel button.wifi-flat { padding: 4px 10px; border-radius: 8px; }
+.hub .settings-panel button.hs-btn-primary { background: @accent; }
+.hub .settings-panel button.hs-btn-primary label { color: @on_accent; }
+.hub .settings-panel button.wifi-hotspot-more { margin: 2px 8px 6px; }
+.hub .settings-panel entry.wifi-password {
+  border: 1px solid alpha(@border, 0.85);
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: alpha(@bg0, 0.56);
+  color: @fg;
+  caret-color: @fg;
+  box-shadow: none;
+}
+.hub .settings-panel entry.wifi-password:focus { border-color: @accent; }
+.hub .settings-panel switch,
+.hub .settings-panel switch * { color: transparent; font-size: 1px; }
+.hub .settings-panel .volume-categories { padding: 10px 14px 12px; border-top: 1px solid alpha(@overlay, 0.1); }
+.hub .settings-panel .volume-scale trough { min-height: 4px; border: none; border-radius: 999px; background: alpha(@overlay, 0.12); }
+.hub .settings-panel .volume-scale highlight { border-radius: 999px; background: @accent; }
+.hub .settings-panel .volume-scale.muted highlight { background: alpha(@fg2, 0.22); }
+.hub .settings-panel .volume-scale slider { min-width: 14px; min-height: 14px; margin: -5px 0; border: none; border-radius: 999px; background: @fg; }
+
+window.dmon-hub-flow {
+  background: transparent;
+}
+
+.hub-flow-panel {
+  min-width: 370px;
+  padding: 16px 18px 18px;
+  border: 1px solid alpha(@overlay, 0.20);
+  border-radius: 18px;
+  color: @fg;
+  background-image: linear-gradient(145deg, @elevated, @bg1);
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+  font-size: 12px;
+}
+
+.hub-flow-panel label { color: @fg; }
+.hub-flow-panel .hub-flow-title { font-size: 13px; font-weight: 700; }
+.hub-flow-panel .hub-flow-status { font-size: 15px; font-weight: 700; }
+.hub-flow-panel .hub-flow-detail { color: @fg2; }
+.hub-flow-panel .hub-flow-header image { color: @accent; }
+.hub-flow-panel .hub-flow-header button image { color: @fg2; }
+.hub-flow-panel button {
+  min-height: 24px;
+  padding: 3px 10px;
+  color: @fg;
+  background: alpha(@overlay, 0.08);
+  border: 1px solid alpha(@overlay, 0.12);
+  border-radius: 9px;
+  box-shadow: none;
+}
+.hub-flow-panel button:hover { background: alpha(@overlay, 0.16); }
+.hub-flow-panel .hub-flow-header button { padding: 0 6px; }
+.hub-flow-panel button.hub-flow-primary { background: @accent; border-color: @accent; }
+.hub-flow-panel button.hub-flow-primary:hover { background: @accent_hover; }
+.hub-flow-panel button.hub-flow-primary label { color: @on_accent; font-weight: 700; }
+
+.hub button:active:not(:disabled),
+.hub button.hub-item.is-selected:active:not(:disabled) {
+  box-shadow: inset 0 2px 5px alpha(@shadow, 0.45), inset 0 0 0 1px alpha(@accent, 0.38);
+  transition-duration: 0s;
+}

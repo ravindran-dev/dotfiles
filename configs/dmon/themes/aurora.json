@@ -1,0 +1,30 @@
+{
+  "id": "aurora",
+  "name": "Dmon Aurora",
+  "mode": "dark",
+  "description": "Atmospheric night blue with an aurora-green accent.",
+  "glass": 0.78,
+  "wallpaper": ["#04081A", "#0E3A48", "#2FA588", "#CFFFEA"],
+  "colors": {
+    "bg0": "#070B12",
+    "bg1": "#0C1320",
+    "surface": "#121C2B",
+    "elevated": "#1A2638",
+    "border": "#25354B",
+    "faint": "#3D4F66",
+    "fg": "#EEF4FA",
+    "fg2": "#9FB2C7",
+    "fg3": "#8F9FB0",
+    "accent": "#5EF0B4",
+    "accent_hover": "#8BFFD0",
+    "on_accent": "#03140C",
+    "success": "#5EF0B4",
+    "warning": "#F5C451",
+    "error": "#FF7A8A",
+    "info": "#79AAFF",
+    "magenta": "#B79CFF",
+    "cyan": "#63D8F2",
+    "overlay": "#FFFFFF",
+    "shadow": "#000000"
+  }
+}

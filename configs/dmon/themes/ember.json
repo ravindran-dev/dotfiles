@@ -1,0 +1,30 @@
+{
+  "id": "ember",
+  "name": "Dmon Ember",
+  "mode": "dark",
+  "description": "Warm charcoal with an ember-orange accent.",
+  "glass": 0.8,
+  "wallpaper": ["#0E0503", "#45190D", "#B85A2A", "#FFDCAE"],
+  "colors": {
+    "bg0": "#0D0A08",
+    "bg1": "#15100C",
+    "surface": "#1E1712",
+    "elevated": "#281F18",
+    "border": "#382B21",
+    "faint": "#5C4B3E",
+    "fg": "#F7F1EC",
+    "fg2": "#BEAFA2",
+    "fg3": "#A3978C",
+    "accent": "#FF8A3D",
+    "accent_hover": "#FFA466",
+    "on_accent": "#1A0B02",
+    "success": "#7BD88F",
+    "warning": "#F5C451",
+    "error": "#FF6B6B",
+    "info": "#8AB4FF",
+    "magenta": "#E39BD9",
+    "cyan": "#6FD3C9",
+    "overlay": "#FFFFFF",
+    "shadow": "#000000"
+  }
+}

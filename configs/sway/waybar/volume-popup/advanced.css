@@ -1,0 +1,139 @@
+/* The Dmon palette is supplied by the launcher. GTK's default theme supplies
+ * the layout and accessibility styles for controls we don't customize. */
+window,
+window > box,
+notebook,
+notebook > stack,
+notebook > stack > box,
+scrolledwindow,
+viewport {
+  background: @dmon_bg1;
+  color: @dmon_fg;
+}
+
+window {
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+}
+
+notebook > header,
+actionbar,
+statusbar {
+  background: @dmon_surface;
+  color: @dmon_fg;
+  border-color: @dmon_border;
+}
+
+notebook > header {
+  padding: 5px 8px;
+}
+
+notebook > header.top > tabs > tab {
+  min-height: 26px;
+  margin: 2px 3px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  color: @dmon_fg2;
+  background: transparent;
+  box-shadow: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+notebook > header.top > tabs > tab:hover {
+  color: @dmon_fg;
+  background: @dmon_elevated;
+}
+
+notebook > header.top > tabs > tab label {
+  color: @dmon_fg2;
+}
+
+notebook > header.top > tabs > tab:hover label {
+  color: @dmon_fg;
+}
+
+notebook > header.top > tabs > tab:checked {
+  background: @dmon_accent;
+  color: @dmon_on_accent;
+  box-shadow: none;
+}
+
+notebook > header.top > tabs > tab:checked label {
+  color: @dmon_on_accent;
+}
+
+separator {
+  background: @dmon_border;
+}
+
+button,
+dropdown > button,
+combobox button.combo,
+entry {
+  background: @dmon_surface;
+  color: @dmon_fg;
+  border: 1px solid @dmon_border;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+button:hover,
+dropdown > button:hover,
+combobox button.combo:hover {
+  background: @dmon_elevated;
+}
+
+button:checked {
+  background: alpha(@dmon_accent, 0.16);
+  border-color: alpha(@dmon_accent, 0.52);
+}
+
+button:disabled {
+  color: @dmon_fg3;
+}
+
+button:focus-visible,
+tab:focus-visible,
+scale:focus-visible {
+  outline-color: @dmon_accent;
+}
+
+scale > trough {
+  min-height: 5px;
+  background: @dmon_elevated;
+  border: none;
+  border-radius: 999px;
+}
+
+window scale > trough > highlight,
+window progressbar > trough > progress {
+  background: @dmon_accent;
+  margin: 0;
+  border: none;
+  border-radius: 999px;
+}
+
+scale > trough > slider,
+scale > trough > slider:hover {
+  min-width: 14px;
+  min-height: 14px;
+  margin: -5px 0;
+  background: @dmon_fg;
+  border: 1px solid @dmon_border;
+  border-radius: 999px;
+  box-shadow: 0 1px 3px alpha(@dmon_shadow, 0.4);
+}
+
+scale > trough > slider:disabled {
+  background: @dmon_fg3;
+}
+
+popover > contents {
+  background: @dmon_surface;
+  color: @dmon_fg;
+  border: 1px solid @dmon_border;
+  border-radius: 10px;
+}
+
+levelbar block.filled {
+  background: @dmon_accent;
+}

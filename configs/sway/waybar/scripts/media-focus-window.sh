@@ -21,14 +21,18 @@
 # contains it, rather than assuming they're always identical.
 set -eu
 
-player="$(playerctl metadata --format '{{playerName}}' 2>/dev/null || true)"
+selected="${1:-}"
+player="$selected"
+if [ -z "$player" ]; then
+    player="$(playerctl metadata --format '{{playerName}}' 2>/dev/null || true)"
+fi
 if [ -z "$player" ]; then
     notify-send -t 1500 -a "Now Playing" "No active player" "Nothing is currently playing." 2>/dev/null || true
     exit 0
 fi
 
 bus_name="org.mpris.MediaPlayer2.$player"
-if ! busctl --user status "$bus_name" >/dev/null 2>&1; then
+if [ -z "$selected" ] && ! busctl --user status "$bus_name" >/dev/null 2>&1; then
     bus_name="$(busctl --user list 2>/dev/null \
         | awk '{print $1}' \
         | grep -F "org.mpris.MediaPlayer2." \

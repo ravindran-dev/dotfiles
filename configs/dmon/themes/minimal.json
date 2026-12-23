@@ -1,0 +1,30 @@
+{
+  "id": "minimal",
+  "name": "Dmon Minimal",
+  "mode": "dark",
+  "description": "Neutral greys; the lime appears only where focus is.",
+  "glass": 0.9,
+  "wallpaper": ["#0B0B0C", "#161618", "#232326"],
+  "colors": {
+    "bg0": "#0B0B0C",
+    "bg1": "#111113",
+    "surface": "#18181B",
+    "elevated": "#212124",
+    "border": "#2C2C30",
+    "faint": "#48484E",
+    "fg": "#EDEDEF",
+    "fg2": "#A3A3AA",
+    "fg3": "#98989E",
+    "accent": "#B8F53D",
+    "accent_hover": "#CCFF65",
+    "on_accent": "#0B1003",
+    "success": "#7FD1A3",
+    "warning": "#E6C77A",
+    "error": "#F08A8A",
+    "info": "#9DB8E8",
+    "magenta": "#C7A6E6",
+    "cyan": "#8FD3DB",
+    "overlay": "#FFFFFF",
+    "shadow": "#000000"
+  }
+}

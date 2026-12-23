@@ -1,0 +1,59 @@
+@import url("../popup.css");
+
+.wifi-popup .battery-panel {
+  min-width: 270px;
+  padding: 14px;
+}
+
+.battery-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: @fg;
+}
+
+.battery-charge-card {
+  padding: 10px 12px;
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: 12px;
+}
+
+.battery-level {
+  font-size: 26px;
+  font-weight: 700;
+  color: @fg;
+}
+
+.battery-status,
+.battery-metric {
+  font-size: 11px;
+  color: @fg2;
+}
+
+.battery-value {
+  color: @fg;
+  font-weight: 600;
+}
+
+.battery-panel progressbar trough,
+.battery-panel progressbar progress {
+  min-height: 6px;
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.battery-panel progressbar trough { background: @elevated; }
+.battery-panel progressbar progress { background: @accent; }
+
+button.battery-profile-link {
+  padding: 6px 9px;
+  border: 1px solid @border;
+  border-radius: 9px;
+  background: @surface;
+  color: @fg;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+button.battery-profile-link:hover { background: @elevated; }

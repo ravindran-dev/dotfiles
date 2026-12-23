@@ -1,23 +1,5 @@
-/* GRAPHITE power popup - Control-Center style GTK3 layer-shell panel. */
-
-window.wifi-popup {
-  background: transparent;
-}
-
-box.wifi-popup-panel {
-  background-color: #111112;
-  border-radius: 14px;
-  border: 1px solid rgba(138, 138, 144, 0.85);
-  box-shadow:
-    inset 0 1px rgba(255, 255, 255, 0.08),
-    0 10px 28px rgba(0, 0, 0, 0.45);
-}
-
-.wifi-popup * {
-  font-family: "JetBrainsMono Nerd Font", monospace;
-  font-size: 13px;
-  color: #cfcfd2;
-}
+@import url("../popup.css");
+/* Dmon Power */
 
 box.power-panel {
   min-width: 284px;
@@ -31,16 +13,16 @@ box.power-panel {
 .power-header label.title {
   font-size: 13.5px;
   font-weight: 700;
-  color: #ffffff;
+  color: @fg;
 }
 
 .power-header label.subtitle {
   font-size: 11px;
-  color: #7d7d83;
+  color: @fg2;
 }
 
 .wifi-separator {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: @border;
   min-height: 1px;
   margin: 0 12px 10px 12px;
 }
@@ -49,84 +31,163 @@ box.power-grid {
   margin: 0 12px;
 }
 
-/* Reset GTK3 default button chrome completely */
 button.power-tile,
 button.power-action {
-  background-image: none;
-  box-shadow: none;
-  text-shadow: none;
-  outline: none;
-  background-color: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
+  background-color: @surface;
+  border: 1px solid alpha(@border, 0.8);
+  border-radius: 12px;
   transition: background-color 120ms ease, border-color 120ms ease;
 }
 
 button.power-tile {
-  padding: 12px 6px 10px 6px;
+  padding: 12px 6px 10px;
   min-width: 78px;
 }
 
 button.power-action {
-  padding: 9px 11px;
+  padding: 8px 10px;
 }
 
 button.power-tile:hover,
-button.power-action:hover,
-button.power-tile.kb-active,
-button.power-action.kb-active {
-  background-color: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.16);
+button.power-action:hover {
+  background-color: @elevated;
+  border-color: @border;
 }
 
 button.power-tile:active,
 button.power-action:active {
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: alpha(@accent, 0.16);
 }
 
 button.power-action.danger:hover,
-button.power-action.danger.kb-active {
-  background-color: rgba(224, 96, 79, 0.14);
-  border-color: rgba(224, 96, 79, 0.35);
-}
-
 button.power-action.danger:active {
-  background-color: rgba(224, 96, 79, 0.22);
+  background-color: mix(@surface, @error, 0.14);
+  border-color: @error;
 }
 
-.tile-icon {
-  font-size: 19px;
-  color: #e4e4e6;
+button.power-tile.kb-active,
+button.power-action.kb-active {
+  background-color: @elevated;
+  border-color: @accent;
+  box-shadow: inset 0 0 0 1px @accent;
+}
+
+/* Keep these selectors in the action order used by the power menu. */
+.power-grid .tile-icon,
+.power-grid .action-icon,
+.power-grid .toggle-icon {
+  font-size: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.power-grid .tile-icon {
+  min-height: 32px;
+  background-size: 26px 26px;
+}
+
+.power-tile:nth-child(1) .tile-icon {
+  color: @fg;
+  background-image: -gtk-recolor(url("../icons/power-lock-symbolic.svg"));
+}
+
+.power-tile:nth-child(2) .tile-icon {
+  color: @fg;
+  background-image: -gtk-recolor(url("../icons/power-sleep-symbolic.svg"));
+}
+
+.power-tile:nth-child(3) .tile-icon {
+  color: @fg;
+  background-image: -gtk-recolor(url("../icons/power-logout-symbolic.svg"));
+}
+
+.power-grid .action-icon,
+.power-grid .toggle-icon {
+  min-width: 20px;
+  min-height: 22px;
+  background-size: 18px 18px;
+}
+
+.power-action:first-child .action-icon {
+  color: @warning;
+  background-image: -gtk-recolor(url("../icons/power-reboot-symbolic.svg"));
+}
+
+.power-action:last-child .action-icon {
+  color: @error;
+  background-image: -gtk-recolor(url("../icons/power-shutdown-symbolic.svg"));
+}
+
+.power-grid .toggle-icon {
+  color: mix(@fg, @info, 0.35);
+  background-image: -gtk-recolor(url("../icons/power-autolock-symbolic.svg"));
 }
 
 .tile-label {
   font-size: 12px;
   font-weight: 600;
-  color: #e4e4e6;
+  color: @fg;
 }
 
 .tile-key {
   font-size: 10px;
-  color: #7d7d83;
-}
-
-.action-icon {
-  font-size: 15px;
-  color: #e0604f;
+  color: @fg2;
 }
 
 .action-label {
   font-size: 12.5px;
   font-weight: 600;
-  color: #e4e4e6;
+  color: @fg;
 }
 
 .action-key {
   font-size: 10px;
   font-weight: 600;
-  color: #7d7d83;
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: @fg2;
+  background-color: @elevated;
+  border: 1px solid @border;
   border-radius: 5px;
   padding: 1px 6px;
+}
+
+box.power-toggle-row {
+  background-color: @surface;
+  border: 1px solid alpha(@border, 0.8);
+  border-radius: 12px;
+  padding: 7px 10px;
+}
+
+.power-toggle-row switch {
+  min-width: 44px;
+  min-height: 22px;
+  background-color: @elevated;
+  background-image: none;
+  border: 1px solid @border;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.power-toggle-row switch:checked {
+  background-color: @accent;
+  border-color: @accent;
+}
+
+.power-toggle-row switch image {
+  color: transparent;
+  -gtk-icon-shadow: none;
+}
+
+.power-toggle-row switch slider {
+  min-width: 18px;
+  min-height: 18px;
+  margin: 1px;
+  background-color: @fg2;
+  background-image: none;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.power-toggle-row switch:checked slider {
+  background-color: @on_accent;
 }

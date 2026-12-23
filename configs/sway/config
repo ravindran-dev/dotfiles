@@ -1,9 +1,12 @@
+# Dmon Desktop - Sway configuration (Dmon Shell window management).
+# Dmon Desktop compositor config (SwayFX); plain sway syntax.
+# Colours come from the active Dmon theme (`dmon theme set <id>`).
+
 ### MOD KEY
 set $mod Mod4
 
 ### APPS
 set $term kitty
-set $menu wofi --show drun
 
 ### WORKSPACE NAMES
 set $ws1 "1"
@@ -17,11 +20,10 @@ set $ws5 "5"
 set $down j
 set $up k
 
-### LOOK - GRAPHITE (developer edition)
-# One monochrome palette across sway, waybar, popups, mako, wofi, rofi,
-# swaylock and kitty - see THEME.md. No hue anywhere: hierarchy comes from
-# luminance only, and "liquidity" from swayfx's desaturated blur + soft
-# shadows + rounded corners (swayfx.conf), not from colour.
+### LOOK - Dmon Design System
+# One token set drives sway, waybar, popups, mako, wofi, hyprlock, swaylock,
+# kitty, foot and btop (branding/themes/*.json -> `dmon theme set`). The
+# focused window carries the signature accent; everything else recedes.
 default_border pixel 2
 default_floating_border pixel 2
 titlebar_padding 8 4
@@ -30,94 +32,90 @@ gaps outer 0
 smart_gaps off
 font pango:JetBrainsMono Nerd Font 10
 
-# Glossy grey frame (Hyprland-style). swayfx has no gradient borders, so the
-# gloss is built from a crisp light-grey 2px edge + a soft light halo
-# (shadow_color in swayfx.conf) on the focused window; unfocused windows get
-# a quiet dark edge and a normal dark drop shadow.
-# class                 border  bg      text    indicator child_border
-client.focused          #8a8a90 #1a1a1c #e4e4e6 #a8a8ad   #8a8a90
-client.focused_inactive #2e2e31 #141416 #7d7d83 #2e2e31   #2e2e31
-client.unfocused        #222225 #111112 #5a5a5f #222225   #222225
-client.urgent           #cfcfd2 #2a2a2d #e4e4e6 #cfcfd2   #cfcfd2
-client.placeholder      #0a0a0b #0a0a0b #5a5a5f #0a0a0b   #0a0a0b
-client.background       #0a0a0b
+# Window colours: generated per theme by `dmon theme set` (focused = accent
+# border, unfocused = quiet surface, urgent = warning). Non-fatal if missing.
+include /home/ravi/.config/sway/dmon-theme.conf
 
 ### WALLPAPER
 # The wallpaper is awww's alone (Super+W picker, animated transitions, saved
 # choice restored at login). swaybg is disabled: sway restarts it on every
 # reload and, being newer on the same background layer, it covers awww.
 swaybg_command -
-exec_always python3 /home/ravi/.config/sway/wallpaper/wallpaper.py restore
-exec python3 /home/ravi/.config/sway/wallpaper/wallpaper.py thumbs
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh" wallpaper restore
+exec "${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh" wallpaper thumbs
 
 ### AUTOSTART
 exec_always systemctl --user set-environment XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland QT_QPA_PLATFORM=wayland
 exec_always systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK
-exec_always dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland QT_QPA_PLATFORM=wayland
+exec_always dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland QT_QPA_PLATFORM=wayland QT_QPA_PLATFORMTHEME
 # Unlock kwalletd6 via pam_kwallet5 (SDDM sets PAM_KWALLET5_LOGIN, but Sway
 # does not run /etc/xdg/autostart/pam_kwallet_init.desktop on its own).
 exec sh -c '[ -x /usr/lib/pam_kwallet_init ] && /usr/lib/pam_kwallet_init'
 # Tray registry that outlives waybar restarts (waybar then only hosts it);
 # without this, every sway reload kills Electron tray icons - and OpenWhispr's
 # control menu with them. Must start before waybar.
-exec python3 /home/ravi/.config/sway/sni-watcher.py
-exec_always gsettings set org.gnome.desktop.interface color-scheme prefer-dark
-exec_always gsettings set org.gnome.desktop.interface gtk-theme Adwaita-dark
+exec "${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh" sni-watcher
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/appearance.sh"
 # The sway bar lives in ~/.config/sway/waybar so the Hyprland waybar setup in
 # ~/.config/waybar stays untouched.
-exec_always sh -c 'pkill -x waybar || true; exec waybar -c "$HOME/.config/sway/waybar/config" -s "$HOME/.config/sway/waybar/style.css"'
+# waybar-run.sh shields the bar from early refresh signals and restarts it if it dies.
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/waybar-run.sh"
 # mako owns notifications in sway; swaync (Hyprland's daemon) is D-Bus
 # activated and would otherwise grab org.freedesktop.Notifications first.
-exec sh -c 'pkill -x swaync; sleep 0.3; exec mako'
+exec sh -c 'pkill -x swaync; sleep 0.3; if [ -x "$HOME/.local/libexec/dmon/mako" ]; then exec "$HOME/.local/libexec/dmon/mako"; fi; exec mako'
 bindsym $mod+n exec $HOME/.config/sway/waybar/scripts/popup.sh notifications
 bindsym $mod+Shift+n exec makoctl dismiss --all
-# nm-applet removed: waybar's network module + network-popup.sh + right-click
+# nm-applet removed: waybar's network module + Dmon Wi-Fi popup + right-click
 # nm-connection-editor cover it, and no VPN profiles exist. Saved ~48 MB RSS.
 # Restore with: exec nm-applet
 exec wl-paste --type text --watch cliphist store
 exec wl-paste --type image --watch cliphist store
-exec_always sh -c 'pkill -x swayidle || true; exec /home/ravi/.config/sway/idle.sh'
-exec_always /home/ravi/.config/sway/power-mode.sh --watch
+# Google add-ons: meeting reminders, Do Not Disturb in meetings, new-mail notices,
+# background sync (single instance; idles when no account is connected)
+exec_always sh -c 'd="$(command -v dmon || echo "$HOME/.local/bin/dmon")"; exec "$d" account watch'
+exec_always sh -c 'pkill -u "$(id -u)" -f "^swayidle -w .*before-sleep" || true; exec "$HOME/.config/sway/idle.sh"'
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh" power-mode --watch
 # A reload re-applies swayfx.conf (blur/shadows on): put power-saver back.
-exec_always /home/ravi/.config/sway/power-mode.sh --reapply
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh" power-mode --reapply
 # Password prompts for polkit (hotspot start, nm-connection-editor, ...).
-exec /usr/lib/polkit-kde-authentication-agent-1
+exec sh -c 'agent="${XDG_CONFIG_HOME:-$HOME/.config}/sway/polkit-agent.sh"; if [ -x "$agent" ]; then exec "$agent"; fi; exec /usr/lib/polkit-kde-authentication-agent-1'
 # Stops this session's background scripts on logout so they can't linger and
 # block the next login's copies.
 exec_always /home/ravi/.config/sway/session-cleanup.sh
-exec_always python3 /home/ravi/.config/sway/wifi-smart-switch.py
-# Volume OSD bar. NOT wob: wob has no rounded-corner support at all, and
-# swayfx can't round a layer-shell surface's own content either (only its
-# shadow - see volume-osd-gtk.py's docstring for the full story) - this is
-# a small GTK layer-shell overlay instead, styled with real CSS
-# border-radius. Plain exec_always, no pkill+restart: the daemon script
-# itself uses a flock so a second reload's attempt to start another copy
-# just exits immediately instead of duplicating it - see the comment in
-# volume-osd-daemon.sh for why pkill (by name OR by full command line
-# pattern) doesn't work safely for this specific process.
-exec_always /home/ravi/.config/sway/volume-osd-daemon.sh
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh" wifi-smart-switch
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh" device-monitor
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh" file-progress
+# loading toast while a file is opening
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh" open-watch
+# Volume display: a small window drawn by Dmon itself. One copy runs per
+# session; a reload that starts another one finds the lock taken and leaves.
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh" volume-osd
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh" brightness-osd
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh" audio-mixer watch
 # Keeps workspace numbers contiguous as they're opened/closed (e.g. 1, 2,
-# 5 becomes 1, 2, 3 once nothing's left on 3 or 4) - see
-# workspace-renumber.py's own docstring for the collision-safety proof.
-exec_always /home/ravi/.config/sway/workspace-renumber-daemon.sh
+# 5 becomes 1, 2, 3 once nothing's left on 3 or 4).
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh" workspace-renumber
 # Hyprland-style dwindle: each new window splits along the focused window's
 # longer side (wide -> side by side, tall -> stacked). Single instance via lock.
-exec_always python3 /home/ravi/.config/sway/autotiling.py
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh" autotiling
 # OpenWhispr state for the bar button (listening/ready/off). Runs OUTSIDE
 # waybar: waybar's tray is the StatusNotifierWatcher, so asking it from the
 # bar's own image-module exec would deadlock the bar.
-exec_always python3 /home/ravi/.config/sway/waybar/scripts/openwhispr-ctl.py watch
-# Warm bar popups: GTK pre-imported, waiting on a FIFO, so a click shows the
-# popup without ~0.3 s of Python/GTK start-up (scripts/popup.sh; one lock each).
-# AI usage popup (Claude/Codex limits) pre-started for an instant open
-exec_always $HOME/.local/bin/ai-usage-popup --serve
-exec_always sh -c 'for p in wifi bluetooth volume calendar hotspot wallpaper notifications media power; do python3 "$HOME/.config/sway/waybar/$p-popup/${p}_popup.py" --serve & done' 
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh" openwhispr watch
+# One warm process behind every bar popup, waiting on a FIFO, so a click shows
+# the popup at once (scripts/popup.sh).
+exec_always "${XDG_CONFIG_HOME:-$HOME/.config}/sway/popups-serve.sh"
 
 ### TERMINAL
-bindsym $mod+Return exec $term
+bindsym $mod+Return exec /home/ravi/.config/sway/launch.sh Terminal utilities-terminal kitty $term
 
-### APP LAUNCHER
-bindsym $mod+d exec $menu
+### APP LAUNCHER (Dmon Launch)
+bindsym --release --no-repeat Super_L exec "${XDG_CONFIG_HOME:-$HOME/.config}/sway/waybar/scripts/popup.sh" hub
+bindsym $mod+space exec "${XDG_CONFIG_HOME:-$HOME/.config}/sway/waybar/scripts/popup.sh" hub
+bindsym $mod+Tab exec "${XDG_CONFIG_HOME:-$HOME/.config}/sway/waybar/scripts/popup.sh" hub --section workspaces
+bindsym $mod+d exec "${XDG_CONFIG_HOME:-$HOME/.config}/sway/waybar/scripts/popup.sh" launcher
+bindsym --no-repeat $mod+a exec sh -c 'PATH="$HOME/.local/bin:$PATH" exec dmon-jarvis --toggle'
+bindsym --no-repeat $mod+Alt+j exec sh -c 'PATH="$HOME/.local/bin:$PATH" exec dmon-jarvis --toggle'
 
 ### CLOSE WINDOW
 bindsym $mod+q kill
@@ -132,10 +130,11 @@ bindsym $mod+Ctrl+l exec /home/ravi/.config/sway/lock.sh
 bindsym $mod+Escape exec /home/ravi/.config/sway/lock.sh
 bindsym $mod+Shift+Escape exec /home/ravi/.config/sway/power-menu.sh
 bindsym $mod+p exec $HOME/.config/sway/waybar/scripts/popup.sh power
+bindsym $mod+Shift+g exec $HOME/.config/sway/waybar/scripts/popup.sh gpu
 
 ### LID SWITCH
 # Flush external USB SSD and turn off display on lid close while logind
-# enters sleep; on lid open, wake panel cleanly and lock if closed >= 5 min.
+# enters sleep. On lid open, confirm the lock before turning on the panel.
 bindswitch --reload lid:on exec /home/ravi/.config/sway/lid-close.sh
 bindswitch --reload lid:off exec /home/ravi/.config/sway/lid-open.sh
 
@@ -161,6 +160,8 @@ bindsym $mod+Shift+2 move container to workspace $ws2
 bindsym $mod+Shift+3 move container to workspace $ws3
 bindsym $mod+Shift+4 move container to workspace $ws4
 bindsym $mod+Shift+5 move container to workspace $ws5
+bindsym $mod+Ctrl+Left workspace prev_on_output
+bindsym $mod+Ctrl+Right workspace next_on_output
 bindgesture swipe:3:left workspace next
 bindgesture swipe:3:right workspace prev
 ### LAYOUTS
@@ -174,14 +175,14 @@ bindsym Ctrl+Print exec /home/ravi/.config/sway/screenshot.sh clip
 # saves to file, copies to clipboard, and offers Copy/Delete notification.
 bindsym $mod+Shift+s exec /home/ravi/.config/sway/screenshot.sh area-copy
 ### CUSTOM APP BINDINGS
-bindsym $mod+b exec firefox
-bindsym $mod+e exec env GTK_THEME=Breeze-Dark thunar
-bindsym $mod+Shift+m exec thunderbird  # email client
-bindsym $mod+Shift+v exec code         # VS Code
-bindsym $mod+Shift+d exec discord      # or any app
+bindsym $mod+b exec /home/ravi/.config/sway/launch.sh Firefox firefox firefox firefox
+bindsym $mod+e exec /home/ravi/.config/sway/launch.sh Files org.gnome.Nautilus org.gnome.Nautilus nautilus
+bindsym $mod+Shift+m exec /home/ravi/.config/sway/launch.sh Thunderbird thunderbird thunderbird thunderbird  # email client
+bindsym $mod+Shift+v exec /home/ravi/.config/sway/launch.sh 'VS Code' vscode 'code,visual studio code' code         # VS Code
+bindsym $mod+Shift+d exec /home/ravi/.config/sway/launch.sh Discord discord discord discord      # or any app
 
 ### HOTSPOT
-# Wi-Fi hotspot popup (GTK, backend ~/dotfiles/hotspot/hotspot.py); --fixed = bar position
+# Wi-Fi hotspot popup; --fixed = bar position
 bindsym $mod+Shift+h exec $HOME/.config/sway/waybar/scripts/popup.sh hotspot --fixed
 
 ### OPENWHISPR
@@ -196,12 +197,13 @@ for_window [app_id="(?i)open-?whispr" title="Voice Recorder|Meeting Notification
 for_window [class="(?i)open-?whispr" title="Voice Recorder|Meeting Notification"] floating enable, sticky enable, border none
 no_focus [app_id="(?i)open-?whispr" title="Voice Recorder|Meeting Notification"]
 no_focus [class="(?i)open-?whispr" title="Voice Recorder|Meeting Notification"]
-for_window [app_id="(?i)open-?whispr" title="Control Panel"] floating enable, move position center
-for_window [class="(?i)open-?whispr" title="Control Panel"] floating enable, move position center
+for_window [app_id="(?i)open-?whispr" title="Control Panel"] floating enable, resize set 1200 800, move position center
+for_window [class="(?i)open-?whispr" title="Control Panel"] floating enable, resize set 1200 800, move position center
 
 ### WALLPAPER
 bindsym $mod+w exec $HOME/.config/sway/waybar/scripts/popup.sh wallpaper
-bindsym Ctrl+Alt+w exec python3 $HOME/.config/sway/wallpaper/wallpaper.py random
+bindsym Ctrl+Alt+w exec $HOME/.config/sway/dmon-run.sh wallpaper random
+bindsym $mod+Alt+c exec "$HOME/.config/sway/dmon-run.sh" format-wheel
 
 ### KEYBINDINGS POPUP
 # Searchable list of every bindsym in this file, grouped by section (requires wofi).
@@ -210,10 +212,10 @@ bindsym $mod+h exec sh -c '/home/ravi/.config/sway/show_keybindings.sh'
 ### CLIPBOARD HISTORY
 # cliphist itself already runs via the wl-paste --watch line in AUTOSTART -
 # this just browses it. Centered (keyboard-triggered, no button to align to).
-bindsym $mod+v exec sh -c '/home/ravi/.config/sway/clipboard-popup.sh'
+bindsym $mod+v exec $HOME/.config/sway/waybar/scripts/popup.sh clipboard
 
 ### FASTFETCH POPUP TERMINAL
-bindsym $mod+t exec kitty --title fastfetch-popup -o font_size=11.5 -o window_padding_width=12 -e sh -c 'fastfetch; exec zsh'
+bindsym $mod+t exec /home/ravi/.config/sway/launch.sh Fastfetch utilities-terminal kitty kitty --title fastfetch-popup -o font_size=11.5 -o window_padding_width=12 -e sh -c 'fastfetch; exec zsh'
 for_window [app_id="kitty" title="fastfetch-popup"] floating enable, resize set 900 490, move position center
 
 ### SPEEDOMETER POPUP
@@ -256,9 +258,12 @@ for_window [app_id="thunar" title="^(Confirm to replace files|Attention|Rename|C
 # Generic file transfers, pickers, auth prompts, and utility popups
 for_window [title="(?i)^(File Operation Progress|Copying .*|Moving .*|Deleting .*|Extracting .*|Compressing .*|Confirm .*|Open File.*|Save File.*|Save As.*|Choose File.*|Select Folder.*|Select File.*|Authentication Required)$"] floating enable, move position center
 for_window [app_id="^xdg-desktop-portal-"] floating enable, resize set 900 620, move position center
-for_window [app_id="^(pavucontrol|nm-connection-editor|blueman-manager|polkit-gnome-authentication-agent-1|lxqt-policykit-agent|org\.kde\.polkit-kde-authentication-agent-1)$"] floating enable, move position center
+for_window [app_id="^(pavucontrol|nm-connection-editor|blueman-manager|polkit-gnome-authentication-agent-1|lxqt-policykit-agent)$"] floating enable, move position center
+for_window [app_id="^org[.]kde[.]polkit-kde-authentication-agent-1$"] floating enable, move position center, exec /home/ravi/.config/sway/polkit-center.sh
 for_window [app_id="^(org\.gnome\.Calculator|gnome-calculator|galculator|qalculate-gtk)$"] floating enable, move position center
+for_window [title="^(LocalMind Calculator|Dmon Calculator)$"] floating enable, resize set 316 514, move position center
 for_window [title="^Picture-in-Picture$"] floating enable, sticky enable
+for_window [app_id="^org[.]dmon[.]Gaming$"] floating enable, move position center
 
 
 
@@ -272,8 +277,8 @@ bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5% && /h
 bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle && /home/ravi/.config/sway/volume-osd.sh
 
 ### BRIGHTNESS
-bindsym XF86MonBrightnessUp exec brightnessctl set +5%
-bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+bindsym XF86MonBrightnessUp exec brightnessctl -c backlight -q set +5% && "${XDG_CONFIG_HOME:-$HOME/.config}/sway/brightness.sh" show
+bindsym XF86MonBrightnessDown exec brightnessctl -c backlight -q set 5%- && "${XDG_CONFIG_HOME:-$HOME/.config}/sway/brightness.sh" show
 
 ### INPUT / MOUSE / TOUCHPAD
 input "type:pointer" {
@@ -321,3 +326,6 @@ output eDP-1 max_render_time off
 
 # Jump directly to activating window (e.g. clicking a notification)
 focus_on_window_activation focus
+
+# Dmon cursor (drawn per theme by `dmon theme set`)
+seat * xcursor_theme Dmon 24

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Ask the daemon for an immediate refresh (waybar right-click).
+R="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+kill -USR1 "$(cat "$R/ai-usage/daemon.pid" 2>/dev/null)" 2>/dev/null \
+  || notify-send -a "AI Usage" "AI usage monitor is not running" "systemctl --user start ai-usage"

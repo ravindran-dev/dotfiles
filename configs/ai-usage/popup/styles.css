@@ -1,0 +1,186 @@
+@import url("dmon-colors.css");
+/* AI Usage popup - Graphite HUD (sleek glass surface, segmented provider tabs,
+ * dual activity rings + slim progress bars). */
+window.au-window { background: transparent; }
+
+.au-window * {
+  font-family: "Inter", "SF Pro Text", "Cantarell", "Noto Sans", sans-serif;
+  font-size: 13px;
+  color: @fg;
+  outline: none;
+  -gtk-icon-shadow: none;
+  text-shadow: none;
+}
+
+box.au-panel {
+  padding: 14px;
+  border-radius: 20px;
+  background-color: alpha(@bg1, 0.96);
+  border: 1px solid alpha(@overlay, 0.11);
+  box-shadow: inset 0 1px alpha(@overlay, 0.08), 0 18px 42px alpha(@shadow, 0.55);
+}
+
+box.au-panel.au-light.bar-attached,
+box.au-panel.bar-attached {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ---- header ----------------------------------------------------------- */
+box.au-head {
+  padding: 2px 2px 6px 4px;
+}
+label.au-title { font-size: 15.5px; font-weight: 700; color: @fg; letter-spacing: -0.01em; }
+label.au-meta { font-size: 11px; color: @fg3; }
+label.au-stale { color: @warning; }
+label.au-live-dot { font-size: 8px; color: @success; }
+label.au-live-dot.au-stale { color: @warning; }
+
+box.au-actions-pill {
+  padding: 2px;
+  border-radius: 11px;
+  background-color: alpha(@overlay, 0.045);
+  border: 1px solid alpha(@overlay, 0.08);
+}
+
+button.au-icon-btn {
+  min-width: 27px; min-height: 27px; padding: 0;
+  border-radius: 8px;
+  border: none;
+  box-shadow: none;
+  background-image: none;
+  background-color: transparent;
+  font-size: 13.5px; color: @fg2;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+button.au-icon-btn label { font-size: 13.5px; color: @fg2; }
+button.au-icon-btn:hover { background-color: alpha(@overlay, 0.09); }
+button.au-icon-btn:hover label { color: @fg; }
+button.au-icon-btn.au-on { background-color: alpha(@overlay, 0.16); }
+button.au-icon-btn.au-on label { color: @fg; }
+button.au-close-btn:hover { background-color: alpha(@error, 0.22); }
+button.au-close-btn:hover label { color: @error; }
+
+/* ---- segmented provider tabs ------------------------------------------ */
+box.au-tabs {
+  padding: 3px;
+  border-radius: 12px;
+  background-color: alpha(@overlay, 0.035);
+  border: 1px solid alpha(@overlay, 0.07);
+}
+button.au-tab {
+  padding: 5px 8px;
+  min-height: 0;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  box-shadow: none;
+  background-image: none;
+  background-color: transparent;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+button.au-tab label { font-size: 11.5px; font-weight: 600; color: @fg2; }
+button.au-tab:hover { background-color: alpha(@overlay, 0.05); }
+button.au-tab:hover label { color: @fg; }
+button.au-tab.au-tab-active {
+  background-color: alpha(@overlay, 0.11);
+  border-color: alpha(@overlay, 0.12);
+  box-shadow: inset 0 1px alpha(@overlay, 0.06);
+}
+button.au-tab.au-tab-active label { color: @fg; }
+label.au-tab-pct { font-size: 10.5px; font-weight: 700; color: @fg3; }
+button.au-tab.au-tab-active label.au-tab-pct { color: @fg; }
+label.au-tab-dot { font-size: 8px; }
+label.au-tab-dot.au-claude { color: #d98a5f; }
+label.au-tab-dot.au-codex { color: @info; }
+label.au-tab-dot.au-antigravity { color: @magenta; }
+
+/* ---- provider card ---------------------------------------------------- */
+box.au-card {
+  padding: 14px 15px;
+  border-radius: 15px;
+  background-color: alpha(@overlay, 0.035);
+  border: 1px solid alpha(@overlay, 0.075);
+  box-shadow: inset 0 1px alpha(@overlay, 0.04);
+}
+label.au-card-title { font-size: 14px; font-weight: 700; color: @fg; }
+label.au-dot { font-size: 10px; }
+box.au-claude label.au-dot, box.au-claude label.au-swatch-0 { color: #d98a5f; }
+box.au-claude label.au-swatch-1 { color: #f2bb9c; }
+box.au-codex label.au-dot, box.au-codex label.au-swatch-0 { color: @info; }
+box.au-codex label.au-swatch-1 { color: @info; }
+box.au-antigravity label.au-dot, box.au-antigravity label.au-swatch-0 { color: @magenta; }
+box.au-antigravity label.au-swatch-1 { color: @cyan; }
+
+label.au-badge {
+  font-size: 10px; font-weight: 600; color: @fg;
+  padding: 2px 8px; border-radius: 999px;
+  background-color: alpha(@overlay, 0.06);
+  border: 1px solid alpha(@overlay, 0.09);
+}
+label.au-asof {
+  font-size: 10.5px; font-weight: 600; color: @fg3;
+  padding: 2px 8px; border-radius: 999px;
+  background-color: alpha(@overlay, 0.035);
+}
+label.au-asof.au-stale { color: @warning; background-color: alpha(@warning, 0.12); }
+
+label.au-big { font-size: 32px; font-weight: 700; color: @fg; letter-spacing: -0.03em; }
+box.au-claude label.au-big { color: #f0a27a; }
+box.au-codex label.au-big { color: @info; }
+box.au-antigravity label.au-big { color: @magenta; }
+
+label.au-win-name { font-size: 12px; font-weight: 600; color: @fg; }
+label.au-win-val { font-size: 12px; font-weight: 700; color: @fg; }
+label.au-swatch { font-size: 9px; }
+
+separator.au-sep {
+  background-color: alpha(@overlay, 0.07);
+  min-height: 1px;
+  margin: 2px 0;
+}
+
+box.au-facts { padding-top: 2px; }
+label.au-fact-key { font-size: 11.5px; font-weight: 600; color: @fg3; }
+label.au-fact-val { font-size: 12px; font-weight: 600; color: @fg; }
+label.au-active-dot { font-size: 8px; color: @success; }
+
+label.au-error { font-size: 11px; color: @warning; }
+label.au-empty { padding: 18px 8px; font-size: 12px; color: @fg3; }
+
+button.au-link {
+  padding: 4px 10px; min-height: 0; border-radius: 8px;
+  border: 1px solid alpha(@overlay, 0.08);
+  background-image: none;
+  box-shadow: none;
+  background-color: alpha(@overlay, 0.045);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+button.au-link label { font-size: 11px; font-weight: 600; color: @fg2; }
+button.au-link:hover {
+  background-color: alpha(@overlay, 0.10);
+  border-color: alpha(@overlay, 0.15);
+}
+button.au-link:hover label { color: @fg; }
+
+switch { border: none; background-image: none; box-shadow: inset 0 0 0 1px alpha(@overlay, 0.08);
+         background-color: alpha(@fg3, 0.32); border-radius: 999px; min-width: 38px; min-height: 20px; }
+switch:checked { background-color: @fg3; }
+switch slider { border: none; background-image: none; background-color: @fg; border-radius: 999px;
+                min-width: 16px; min-height: 16px; margin: 2px; box-shadow: 0 1px 2px alpha(@shadow, 0.35); }
+switch, switch * { color: transparent; font-size: 1px; }
+
+/* ---- light mode -------------------------------------------------------
+ * The theme tokens already flip with the theme. Only soften the shadow and
+ * deepen the Claude orange, which is too pale on white. */
+box.au-panel.au-light {
+  background-color: alpha(@bg1, 0.98);
+  border-color: @border;
+  box-shadow: 0 10px 28px alpha(@shadow, 0.20);
+}
+.au-light box.au-claude label.au-big,
+.au-light box.au-claude label.au-dot,
+.au-light box.au-claude label.au-swatch-0,
+.au-light label.au-tab-dot.au-claude { color: #a4481c; }
+.au-light box.au-claude label.au-swatch-1 { color: #c4673c; }

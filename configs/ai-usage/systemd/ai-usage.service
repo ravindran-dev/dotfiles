@@ -1,0 +1,19 @@
+[Unit]
+Description=AI usage monitor (Claude Code + Codex limits for Waybar)
+Documentation=file://%h/.local/share/ai-usage/README.md
+
+[Service]
+Type=simple
+ExecStart=%h/.local/lib/dmon/dmon-daemon ai-usage daemon
+Restart=on-failure
+RestartSec=5
+# lightweight background service: never compete with real work
+Nice=10
+CPUQuota=10%
+MemoryMax=96M
+# live mode asks the providers over HTTPS; nothing else is needed
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

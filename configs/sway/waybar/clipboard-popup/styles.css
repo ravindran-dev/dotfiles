@@ -1,0 +1,91 @@
+@import url("dmon-colors.css");
+
+/* Dmon Clip - clipboard history (same family as Dmon Launcher). */
+window.dmon-clip-window,
+.clip scrolledwindow,
+.clip viewport,
+.clip list {
+  background: transparent;
+}
+
+.clip {
+  padding: 20px 20px 14px;
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+  color: @fg;
+}
+
+.clip label { color: @fg; }
+
+.clip-title { font-size: 16px; font-weight: bold; }
+.clip-count { color: @fg2; font-size: 12px; }
+
+button.clip-clear {
+  padding: 4px 12px;
+  border-radius: 10px;
+  border: 1px solid @border;
+  background: alpha(@surface, 0.8);
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+button.clip-clear label { color: @fg2; font-size: 12px; }
+button.clip-clear:hover { background: @elevated; }
+button.clip-clear.armed { border-color: @error; background: alpha(@error, 0.14); }
+button.clip-clear.armed label { color: @error; }
+
+.searchbar {
+  min-height: 46px;
+  padding: 0 10px 0 16px;
+  border-radius: 24px;
+  border: 1px solid alpha(@accent, 0.65);
+  background: alpha(@surface, 0.72);
+  box-shadow: 0 0 14px alpha(@accent, 0.16);
+}
+.searchbar image { color: @fg2; }
+.searchbar entry {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: @fg;
+  caret-color: @accent;
+  font-size: 14px;
+}
+.clip .chip {
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: alpha(@elevated, 0.9);
+  color: @fg2;
+  font-size: 12px;
+}
+
+.clip list row {
+  padding: 0;
+  margin: 2px 0;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  outline: none;
+}
+.clip list row:hover { background: alpha(@overlay, 0.05); }
+.clip list row:selected {
+  border-color: alpha(@accent, 0.75);
+  background: alpha(@accent, 0.08);
+}
+.clip-row { padding: 9px 12px; }
+.clip-badge {
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 10px;
+  background: alpha(@elevated, 0.85);
+  color: @fg2;
+  font-size: 16px;
+}
+.clip list row:selected .clip-badge { color: @accent; }
+.clip-thumb {
+  border-radius: 10px;
+  background: @bg1;
+}
+.clip-text { font-size: 13px; }
+.clip-meta { font-size: 12.5px; color: @fg2; }
+.clip-empty { color: @fg2; font-size: 13px; padding: 40px; }
+.clip-hint { color: @fg2; font-size: 11px; }

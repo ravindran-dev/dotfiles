@@ -1,33 +1,6 @@
-/* GRAPHITE center popup: current window info + notification center. */
-window.wifi-popup {
-  background: transparent;
-}
-
-box.wifi-popup-panel {
-  background-color: #111112;
-  border-radius: 14px;
-  border: 1px solid rgba(138, 138, 144, 0.85);
-  box-shadow:
-    inset 0 1px rgba(255, 255, 255, 0.08),
-    0 10px 28px rgba(0, 0, 0, 0.45);
-}
-
-.wifi-popup * {
-  font-family: "JetBrainsMono Nerd Font", monospace;
-  font-size: 13px;
-  color: #cfcfd2;
-}
-
-.wifi-popup list,
-.wifi-popup row,
-.wifi-popup scrolledwindow,
-.wifi-popup viewport,
-.wifi-popup undershoot,
-.wifi-popup overshoot {
-  background-color: transparent;
-  background-image: none;
-  border: none;
-}
+@import url("../popup.css");
+@import url("../media-popup/styles.css"); /* the media player card */
+/* Dmon Notify */
 
 .notif-panel {
   min-width: 380px;
@@ -35,39 +8,165 @@ box.wifi-popup-panel {
 }
 
 .win-section {
-  margin: 12px 12px 8px 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background-color: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin: 12px 12px 6px 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: mix(@surface, @elevated, 0.45);
+  border: 1px solid mix(@border, @fg2, 0.18);
+  box-shadow: inset 0 1px alpha(@overlay, 0.06);
 }
-label.win-kicker {
+
+/* ---- JaKooLit-inspired Quick Action Grid ----------------------------- */
+box.jak-buttons-grid {
+  margin: 2px 12px 6px 12px;
+  padding: 5px;
+  border-radius: 12px;
+  background-color: alpha(@bg0, 0.72);
+  border: 1px solid alpha(@border, 0.85);
+}
+
+button.jak-quick-btn {
+  min-height: 32px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background-image: none;
+  background-color: alpha(@surface, 0.82);
+  box-shadow: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+button.jak-quick-btn label {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 14.5px;
+  color: @fg2;
+}
+button.jak-quick-btn:hover {
+  background-color: @accent;
+  border-color: @accent;
+}
+button.jak-quick-btn:hover label {
+  color: @on_accent;
+}
+button.jak-quick-btn.active {
+  background-color: alpha(@accent, 0.22);
+  border-color: alpha(@accent, 0.72);
+}
+button.jak-quick-btn.active label {
+  color: @accent;
+}
+button.jak-quick-btn.danger:hover {
+  background-color: @error;
+  border-color: @error;
+}
+button.jak-quick-btn.danger:hover label {
+  color: @bg0;
+}
+
+.jak-title-bar {
+  padding: 6px 12px 6px 14px;
+}
+
+.notif-panel .notification-mute {
+  margin: 2px 12px 8px;
+  padding: 8px 10px;
+  border: 1px solid mix(@border, @fg2, 0.22);
+  border-radius: 9px;
+  background-color: alpha(@surface, 0.82);
+}
+.notif-panel .notification-mute-title { font-size: 12px; font-weight: 600; }
+.notif-panel .notification-mute-detail { font-size: 10.5px; color: @fg3; }
+.notif-panel .notification-mute switch {
+  min-width: 36px;
+  border-radius: 999px;
+  border: none;
+  background: alpha(@overlay, 0.14);
+}
+.notif-panel .notification-mute switch:checked { background: @accent; }
+.notif-panel .notification-mute switch slider {
+  min-width: 18px;
+  min-height: 18px;
+  border: none;
+  border-radius: 999px;
+  background: @fg;
+}
+.notif-panel .notification-mute switch:checked slider { background: @on_accent; }
+
+label.notif-count-pill {
   font-size: 10.5px;
   font-weight: 700;
-  color: #a8a8ad;
+  color: @on_accent;
+  background-color: @accent;
+  border-radius: 999px;
+  padding: 1px 7px;
+  min-height: 16px;
 }
-label.win-app {
-  font-size: 14px;
-  font-weight: 700;
-  color: #ffffff;
+
+button.jak-clear-btn {
+  min-height: 24px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid alpha(@accent, 0.65);
+  background-image: none;
+  background-color: alpha(@surface, 0.72);
+  box-shadow: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
 }
-label.win-title {
-  font-size: 12.5px;
-  color: #e4e4e6;
-}
-label.win-meta {
+button.jak-clear-btn label {
   font-size: 11px;
-  color: #a8a8ad;
+  font-weight: 700;
+  color: @fg;
+}
+button.jak-clear-btn:hover {
+  background-color: @error;
+  border-color: @error;
+}
+button.jak-clear-btn:hover label {
+  color: @bg0;
+}
+button.jak-clear-btn:disabled {
+  opacity: 0.35;
+}
+.win-section label.win-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: mix(@fg2, @fg, 0.35);
+}
+.win-section label.notif-badge {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background-color: alpha(@overlay, 0.08);
+  font-size: 11px;
+  font-weight: 600;
+  color: @fg;
+}
+.win-section label.win-app,
+.win-section label.win-title {
+  font-family: sans-serif;
+}
+.win-section label.win-app {
+  font-size: 16px;
+  font-weight: 700;
+  color: @fg;
+}
+.win-section label.win-title {
+  font-size: 14px;
+  color: mix(@fg, @fg2, 0.22);
+}
+.win-section label.win-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: @fg2;
 }
 
 .wifi-header {
-  padding: 6px 14px 6px 14px;
+  padding: 8px 12px 8px 16px;
 }
 
 .wifi-header label.title {
   font-size: 14px;
   font-weight: 700;
-  color: #ffffff;
+  color: @fg;
 }
 
 button.notif-icon-btn {
@@ -81,161 +180,291 @@ button.notif-icon-btn {
   background-color: transparent;
 }
 button.notif-icon-btn label {
+  font-family: "JetBrainsMono Nerd Font";
   font-size: 14px;
-  color: #8a8a90;
+  color: @fg3;
 }
 button.notif-icon-btn:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: alpha(@overlay, 0.08);
 }
 button.notif-icon-btn:hover label {
-  color: #e4e4e6;
+  color: @fg;
 }
 button.notif-icon-btn.active {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: alpha(@overlay, 0.10);
+  background-image: linear-gradient(@accent, @accent);
+  background-size: 12px 2px;
+  background-position: 50% 88%;
+  background-repeat: no-repeat;
 }
 button.notif-icon-btn.active label {
-  color: #e4e4e6;
+  color: @fg;
 }
 
 .notif-sep {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: @border;
   min-height: 1px;
-  margin: 2px 14px 4px 14px;
+  margin: 4px 12px;
 }
 
 .notif-list {
-  padding: 2px 12px;
+  padding: 0 12px 4px 12px;
 }
 
-.notif-card {
-  background-color: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
-  padding: 9px 11px;
-  margin: 3px 0;
-}
-.notif-card.critical {
-  background-color: rgba(255, 255, 255, 0.075);
-  border-color: rgba(207, 207, 210, 0.35);
-}
-.notif-card.history {
-  opacity: 1.0;
+label.notif-count {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: @fg3;
 }
 
+/* ---- one stack per originating application ------------------------- */
+box.notif-stack-wrap {
+  margin: 0 0 10px 0;
+}
+
+box.notif-group {
+  background-color: alpha(@surface, 0.94);
+  border: 1px solid @border;
+  border-radius: 12px;
+  padding: 4px;
+  box-shadow: 0 4px 12px alpha(@shadow, 0.25), inset 0 1px alpha(@overlay, 0.05);
+}
+
+box.notif-group.unread {
+  border-color: alpha(@accent, 0.52);
+}
+
+box.notif-stack-layer-1 {
+  margin: 0 8px;
+  min-height: 5px;
+  background-color: alpha(@surface, 0.72);
+  border: 1px solid alpha(@border, 0.85);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+}
+
+box.notif-stack-layer-2 {
+  margin: 0 16px;
+  min-height: 5px;
+  background-color: alpha(@surface, 0.46);
+  border: 1px solid alpha(@border, 0.65);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+}
+
+box.notif-stack-layer-1.unread {
+  border-color: alpha(@accent, 0.36);
+}
+
+box.notif-stack-layer-2.unread {
+  border-color: alpha(@accent, 0.24);
+}
+
+box.notif-group-head {
+  padding: 6px 4px 4px 8px;
+  min-height: 24px;
+}
+box.notif-group-head image {
+  min-width: 18px;
+}
+image.notif-terminal-icon {
+  min-width: 24px;
+  min-height: 24px;
+  border-radius: 7px;
+  background-color: @elevated;
+}
 label.notif-app {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #cfcfd2;
+  font-family: "Noto Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: mix(@fg2, @fg, 0.28);
 }
-label.notif-summary {
-  font-size: 13px;
+label.notif-app-fallback {
+  min-width: 18px;
+  min-height: 18px;
+  border-radius: 5px;
+  background-color: @elevated;
+  font-size: 10px;
   font-weight: 700;
-  color: #ffffff;
+  color: @fg2;
+}
+button.notif-badge-btn {
+  min-height: 18px;
+  min-width: 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid alpha(@border, 0.8);
+  background-color: @elevated;
+  background-image: none;
+  box-shadow: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+button.notif-badge-btn label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: @fg2;
+}
+button.notif-badge-btn.unread {
+  background-color: alpha(@accent, 0.16);
+  border-color: alpha(@accent, 0.45);
+}
+button.notif-badge-btn.unread label {
+  color: @fg;
+}
+button.notif-badge-btn:hover {
+  background-color: alpha(@accent, 0.25);
+  border-color: @accent;
+}
+button.notif-badge-btn:hover label {
+  color: @fg;
+}
+
+box.notif-item {
+  border-radius: 8px;
+  padding: 8px 4px 8px 8px;
+  transition: background-color 120ms ease;
+}
+box.notif-item:hover {
+  background-color: alpha(@overlay, 0.04);
+}
+box.notif-item + box.notif-item {
+  border-top: 1px solid alpha(@border, 0.6);
+  border-radius: 0 0 8px 8px;
+}
+box.notif-item.critical {
+  background-color: alpha(@error, 0.08);
+}
+
+/* unread marker: the only accent in the list */
+box.notif-dot {
+  min-width: 6px;
+  min-height: 6px;
+  margin: 6px 10px 0 0;
+  border-radius: 999px;
+  background-color: transparent;
+}
+box.notif-dot.unread   { background-color: @accent; }
+box.notif-dot.critical { background-color: @error; }
+
+label.notif-summary {
+  font-family: "Noto Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: @fg;
 }
 label.notif-body {
-  font-size: 12px;
-  color: #d7d7da;
+  font-family: "Noto Sans", sans-serif;
+  font-size: 13px;
+  color: mix(@fg2, @fg, 0.14);
 }
-label.notif-badge {
+label.notif-body.notif-command {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 12px;
+  margin-left: 22px;
+}
+label.notif-src-pill {
   font-size: 10px;
   font-weight: 600;
-  color: #cfcfd2;
-  background-color: rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
+  color: @fg3;
+  background-color: alpha(@elevated, 0.85);
+  border: 1px solid alpha(@border, 0.7);
+  border-radius: 999px;
   padding: 1px 6px;
 }
 
-button.notif-dismiss {
-  min-width: 22px;
-  min-height: 22px;
-  padding: 0;
+button.notif-action {
+  min-height: 26px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid @border;
+  background-image: none;
+  background-color: @elevated;
+  box-shadow: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+button.notif-action label {
+  font-size: 12px;
+  font-weight: 600;
+  color: @fg;
+}
+button.notif-action:hover {
+  border-color: alpha(@accent, 0.6);
+}
+
+button.notif-more {
+  margin: 0 4px 4px 20px;
+  min-height: 24px;
+  padding: 0 4px;
   border: none;
   border-radius: 6px;
   background: transparent;
   box-shadow: none;
 }
-button.notif-dismiss label {
+button.notif-more label {
   font-size: 12px;
-  color: #55555a;
+  font-weight: 600;
+  color: @fg3;
 }
-button.notif-dismiss:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-button.notif-dismiss:hover label {
-  color: #e4e4e6;
+button.notif-more:hover label {
+  color: @accent;
 }
 
-label.notif-empty {
-  padding: 22px 12px;
-  font-size: 12px;
-  color: #7d7d83;
-}
-
-/* ---- Dynamic Island Media Controls ------------------------------------ */
-box.media-island {
-  padding: 9px 11px;
-  border-radius: 14px;
-  background-color: rgba(8, 8, 10, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.05);
-}
-label.media-dot { font-size: 8px; color: #7d7d85; }
-label.media-dot.is-playing { color: #4ade80; }
-label.media-dot.is-paused { color: #e0b14f; }
-label.media-kicker { font-size: 9.5px; font-weight: 700; color: #9a9aa2; }
-label.media-title { font-size: 12.5px; font-weight: 700; color: #ffffff; }
-label.media-artist { font-size: 11px; color: #a8a8b0; }
-label.media-time { font-size: 9.5px; color: #8e8e96; }
-
-button.media-ctrl-btn {
-  min-width: 26px;
-  min-height: 26px;
+.notif-panel button.notif-close {
+  min-width: 21px;
+  min-height: 21px;
   padding: 0;
+  border: 1px solid @border;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background-image: none;
-  box-shadow: none;
-  background-color: rgba(255, 255, 255, 0.05);
-  transition: background-color 150ms ease, border-color 150ms ease;
+  background-color: @elevated;
+  box-shadow: inset 0 1px alpha(@overlay, 0.06);
+  transition: background-color 105ms ease-out, border-color 105ms ease-out;
 }
-button.media-ctrl-btn label { font-size: 12.5px; color: #d8d8de; }
-button.media-ctrl-btn:hover { background-color: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.18); }
-button.media-ctrl-btn:hover label { color: #ffffff; }
-button.media-ctrl-btn.media-play-btn { background-color: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.18); }
-button.media-ctrl-btn.media-play-btn label { color: #ffffff; }
-button.media-ctrl-btn:disabled { opacity: 0.35; }
-
-scale.media-scale {
-  padding: 6px 0;
+.notif-panel button.notif-close label {
+  font-size: 15px;
+  font-weight: 600;
+  color: @fg2;
 }
-scale.media-scale,
-scale.media-scale trough,
-scale.media-scale highlight,
-scale.media-scale slider {
-  border: none;
-  background-image: none;
-  box-shadow: none;
-  outline: none;
+.notif-panel button.notif-close-panel {
+  min-width: 27px;
+  min-height: 27px;
+  border-color: @faint;
 }
-scale.media-scale trough {
-  background-color: rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
-  min-height: 4px;
+.notif-panel button.notif-close-panel label {
+  font-size: 17px;
 }
-scale.media-scale highlight {
-  background-color: #f0f0f4;
-  border-radius: 999px;
-  min-height: 4px;
+.notif-panel button.notif-close-panel:hover {
+  background-color: @accent;
+  border-color: @accent;
 }
-scale.media-scale slider {
-  background-color: #ffffff;
-  border-radius: 999px;
-  min-width: 12px;
-  min-height: 12px;
-  margin: -4px 0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+.notif-panel button.notif-close-panel:hover label {
+  color: @on_accent;
+}
+.notif-panel button.notif-dismiss:hover {
+  background-color: mix(@surface, @error, 0.17);
+  border-color: @error;
+}
+.notif-panel button.notif-dismiss:hover label {
+  color: @fg;
 }
 
+box.notif-empty-box {
+  padding: 28px 12px 32px 12px;
+}
+label.notif-empty-icon {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 22px;
+  color: @fg3;
+}
+label.notif-empty {
+  font-size: 13px;
+  font-weight: 600;
+  color: @fg2;
+}
+label.notif-empty-sub {
+  font-size: 12px;
+  color: @fg3;
+}
 
 button.notif-open-btn {
   padding: 0;
@@ -248,7 +477,7 @@ button.notif-open-btn {
 button.notif-open-btn:hover {
   background-color: transparent;
 }
-box.notif-card:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.16);
+button.notif-open-btn label {
+  /* keep wrapped text left-aligned inside the full-width button */
+  margin: 0;
 }

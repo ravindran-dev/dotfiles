@@ -1,0 +1,30 @@
+{
+  "id": "clay",
+  "name": "Dmon Clay",
+  "mode": "light",
+  "description": "Warm peach paper with a rust accent and soft cream cards.",
+  "glass": 0.86,
+  "wallpaper": "original",
+  "colors": {
+    "bg0": "#F9D8CC",
+    "bg1": "#FFEDE7",
+    "surface": "#FFEDE7",
+    "elevated": "#F1C4B4",
+    "border": "#D49C88",
+    "faint": "#A06A56",
+    "fg": "#2E140A",
+    "fg2": "#4A2618",
+    "fg3": "#6B3F2E",
+    "accent": "#963800",
+    "accent_hover": "#8A3200",
+    "on_accent": "#FFF3EE",
+    "success": "#2B602B",
+    "warning": "#6F4200",
+    "error": "#A61B1B",
+    "info": "#1F4FA3",
+    "magenta": "#7E2A84",
+    "cyan": "#0B5058",
+    "overlay": "#000000",
+    "shadow": "#2E140A"
+  }
+}

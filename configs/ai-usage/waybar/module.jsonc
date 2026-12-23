@@ -1,0 +1,32 @@
+// AI usage modules - add "group/ai-usage" to modules-left/-right.
+"group/ai-usage": {
+  "orientation": "horizontal",
+  "modules": ["custom/ai-claude", "custom/ai-codex", "custom/ai-antigravity"]
+},
+"custom/ai-claude": {
+  "exec": "$HOME/.local/lib/dmon/dmon-daemon ai-usage bar claude",
+  "return-type": "json",
+  "interval": 10,
+  "signal": 9,
+  "tooltip": true,
+  "on-click": "$HOME/.local/bin/ai-usage-popup claude",
+  "on-click-right": "$HOME/.local/bin/ai-usage-refresh"
+},
+"custom/ai-codex": {
+  "exec": "$HOME/.local/lib/dmon/dmon-daemon ai-usage bar codex",
+  "return-type": "json",
+  "interval": 10,
+  "signal": 9,
+  "tooltip": true,
+  "on-click": "$HOME/.local/bin/ai-usage-popup codex",
+  "on-click-right": "$HOME/.local/bin/ai-usage-refresh"
+},
+"custom/ai-antigravity": {
+  "exec": "$HOME/.local/lib/dmon/dmon-daemon ai-usage bar antigravity",
+  "return-type": "json",
+  "interval": 10,
+  "signal": 9,
+  "tooltip": true,
+  "on-click": "$HOME/.local/bin/ai-usage-popup antigravity",
+  "on-click-right": "$HOME/.local/bin/ai-usage-refresh"
+}

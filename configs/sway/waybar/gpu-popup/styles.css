@@ -1,0 +1,206 @@
+@import url("../popup.css");
+/* Dmon GPU & Exam Mode */
+
+box.gpu-panel {
+  min-width: 320px;
+  padding-bottom: 12px;
+}
+
+.gpu-header {
+  padding: 12px 14px 8px 14px;
+}
+
+.gpu-header label.title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: @fg;
+}
+
+.gpu-header label.subtitle {
+  font-size: 11px;
+  color: @fg2;
+}
+
+.wifi-separator {
+  background-color: @border;
+  min-height: 1px;
+  margin: 0 12px 10px 12px;
+}
+
+box.gpu-body {
+  margin: 0 12px;
+}
+
+box.gpu-card {
+  background-color: @surface;
+  border: 1px solid alpha(@border, 0.85);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+box.gpu-card.is-active {
+  border-color: alpha(@accent, 0.65);
+}
+
+label.gpu-card-icon {
+  font-size: 16px;
+  color: @fg2;
+}
+
+box.gpu-card.is-active label.gpu-card-icon {
+  color: @accent;
+}
+
+label.gpu-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: @fg;
+}
+
+label.gpu-card-detail {
+  font-size: 11px;
+  color: @fg2;
+}
+
+label.gpu-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: @fg2;
+  background-color: @elevated;
+  border: 1px solid alpha(@border, 0.9);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+label.gpu-pill.awake,
+label.gpu-pill.exam-on {
+  color: @on_accent;
+  background-color: @accent;
+  border-color: @accent;
+}
+
+label.gpu-pill.sleep {
+  color: @fg2;
+}
+
+label.gpu-pill.transition {
+  color: @warning;
+  border-color: alpha(@warning, 0.55);
+  background-color: alpha(@warning, 0.12);
+}
+
+box.gpu-segment {
+  background-color: alpha(@bg0, 0.55);
+  border: 1px solid alpha(@border, 0.85);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.gpu-mode-indicator {
+  background-color: alpha(@accent, 0.20);
+  border: 1px solid alpha(@accent, 0.72);
+  border-radius: 8px;
+}
+
+.gpu-mode-indicator.pending {
+  background-color: alpha(@warning, 0.12);
+  border-color: alpha(@warning, 0.55);
+}
+
+button.gpu-mode-btn {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+button.gpu-mode-btn label {
+  font-size: 12px;
+  font-weight: 600;
+  color: @fg2;
+}
+
+button.gpu-mode-btn:hover:not(:disabled) {
+  background-color: alpha(@overlay, 0.06);
+}
+
+button.gpu-mode-btn:hover:not(:disabled) label {
+  color: @fg;
+}
+
+button.gpu-mode-btn.selected label {
+  color: @accent;
+}
+
+button.gpu-mode-btn.pending label {
+  color: @warning;
+}
+
+button.gpu-mode-btn:disabled {
+  opacity: 0.45;
+}
+
+.wifi-popup switch {
+  border-radius: 999px;
+  background-color: alpha(@fg3, 0.32);
+  border: none;
+  min-width: 42px;
+  min-height: 24px;
+  transition: background-color 150ms ease;
+}
+
+.wifi-popup switch,
+.wifi-popup switch * {
+  color: transparent;
+  font-size: 1px;
+}
+
+.wifi-popup switch:checked {
+  background-color: @accent;
+}
+
+.wifi-popup switch slider {
+  border-radius: 999px;
+  background-color: @fg;
+  box-shadow: 0 1px 3px alpha(@shadow, 0.3);
+  min-width: 20px;
+  min-height: 20px;
+  margin: 2px;
+}
+
+label.gpu-error {
+  font-size: 11px;
+  color: @error;
+}
+
+button.gpu-log-btn {
+  min-height: 22px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: transparent;
+}
+
+button.gpu-log-btn label {
+  font-size: 11px;
+  color: @fg2;
+}
+
+button.gpu-log-btn:hover {
+  background-color: alpha(@overlay, 0.06);
+}
+
+button.gpu-log-btn:hover label {
+  color: @fg;
+}
+
+label.gpu-log-text {
+  font-size: 10.5px;
+  color: @fg2;
+  background-color: alpha(@bg0, 0.65);
+  border: 1px solid alpha(@border, 0.8);
+  border-radius: 8px;
+  padding: 6px 8px;
+}

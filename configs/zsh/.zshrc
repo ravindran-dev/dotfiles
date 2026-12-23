@@ -10,6 +10,12 @@ autoload -Uz compinit colors add-zsh-hook
 compinit
 colors
 
+if [[ -f ~/.dircolors ]]; then
+  eval "$(dircolors -b ~/.dircolors)"
+elif (( $+commands[dircolors] )); then
+  eval "$(dircolors -b)"
+fi
+
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
@@ -40,6 +46,7 @@ alias gd='git diff'
 alias health='linux-health && go run ./cmd/linux-health && cd'
 alias jarvis='bash /home/ravi/Jarvis/launch.sh'
 alias rustbook='firefox ~/book/book/index.html'
+alias gclone='git clone'
 
 # Custom two-line prompt. Dynamic names are literal text, never shell code.
 unsetopt prompt_subst
@@ -169,14 +176,17 @@ zle -N zle-line-init
 
 
 
+# Notify only for long-running commands; concise, developer-oriented status.
 notify_long_command() {
+  local command_status=$? command_text
   (( SECONDS > 10 )) || return
-  if [[ $? -eq 0 ]]; then
-    notify-send "Command completed in $SECONDS s" "$(fc -ln -1)"
-    canberra-gtk-play -i complete >/dev/null 2>&1 &!
+  command_text=$(fc -ln -1 | sed -E "s/^[[:space:]]+//; s/[[:space:]]+/ /g")
+  if (( command_status == 0 )); then
+    notify-send -a "zsh" -i utilities-terminal "Done · ${SECONDS}s" "$command_text"
+    canberra-gtk-play -f /usr/share/sounds/oxygen/stereo/completion-success.ogg >/dev/null 2>&1 &!
   else
-    notify-send "Command failed after $SECONDS s" "$(fc -ln -1)"
-    canberra-gtk-play -i message-new-email >/dev/null 2>&1 &!
+    notify-send -a "zsh" -i dialog-warning "Exit ${command_status} · ${SECONDS}s" "$command_text"
+    canberra-gtk-play -f /usr/share/sounds/oxygen/stereo/message-connectivity-error.ogg >/dev/null 2>&1 &!
   fi
 }
 
@@ -188,41 +198,25 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
 
+# Use Tab to accept autosuggestions (falling back to normal completion when none is shown),
+# instead of Right Arrow (forward-char / vi-forward-char).
+ZSH_AUTOSUGGEST_ACCEPT_WIDGETS=(
+  end-of-line
+  vi-end-of-line
+  vi-add-eol
+)
 source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
-source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-# Run once at the first prompt, after Kitty/Zsh have established the pane size.
-_fastfetch_startup() {
-  add-zsh-hook -d precmd _fastfetch_startup
-  [[ -t 1 && $TERM == xterm-kitty && -z $SSH_CONNECTION ]] || return 0
-  [[ ${KITTY_WINDOW_ID:-1} == 1 ]] || return 0
-  [[ ${FASTFETCH_SHOWN_WINDOW:-} != "${KITTY_PID:-kitty}:${KITTY_WINDOW_ID:-1}" ]] || return 0
-  [[ ${_FASTFETCH_SHELL_SHOWN:-0} == 0 ]] || return 0
-  (( COLUMNS >= 110 && LINES >= 30 )) || return 0
-  (( $+commands[fastfetch] )) || return 0
-  # A new Kitty process starts with window ID 1 too. Ask Hyprland about
-  # workspace neighbours instead of trusting the initial terminal dimensions.
-  if [[ -n $HYPRLAND_INSTANCE_SIGNATURE ]]; then
-    (( $+commands[hyprctl] && $+commands[jq] )) || return 0
-    local clients
-    clients=$(command hyprctl -j clients 2>/dev/null) || return 0
-    print -r -- "$clients" | command jq -e --argjson pid "${KITTY_PID:-0}" '
-      . as $clients
-      | [ .[] | select(.pid == $pid and (.class | ascii_downcase) == "kitty") ] as $own
-      | if ($own | length) != 1 then false
-        else $own[0].workspace.id as $workspace
-        | [ $clients[] | select(.workspace.id == $workspace
-            and (.class | ascii_downcase) == "kitty") ] | length == 1
-        end
-    ' >/dev/null 2>&1 || return 0
+_tab_autosuggest_or_complete() {
+  if [[ -n $POSTDISPLAY ]]; then
+    zle autosuggest-accept
+  else
+    zle expand-or-complete
   fi
-  typeset -g _FASTFETCH_SHELL_SHOWN=1
-  export FASTFETCH_SHOWN_WINDOW="${KITTY_PID:-kitty}:${KITTY_WINDOW_ID:-1}"
-  command fastfetch
 }
-# A local marker avoids repeating Fastfetch when sourcing this file.
-(( ${_FASTFETCH_SHELL_SHOWN:-0} )) || add-zsh-hook precmd _fastfetch_startup
+zle -N _tab_autosuggest_or_complete
+bindkey '^I' _tab_autosuggest_or_complete
 
+source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # Added by Antigravity CLI installer
 export PATH="/home/ravi/.local/bin:$PATH"

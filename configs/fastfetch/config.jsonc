@@ -3,13 +3,13 @@
   "logo": {
     "source": "~/.local/share/fastfetch/images/me.png",
     "type": "kitty",
-    "height": 22,
+    "height": 20,
     "padding": {
-      "top": 0,
-      "left": 0,
-      "right": 2
+      "top": 1,
+      "left": 1,
+      "right": 3
     },
-    "width": 30,
+    "width": 32,
     "preserveAspectRatio": true
   },
   "display": {
@@ -75,12 +75,6 @@
     {
       "type": "cpu",
       "key": "│ ├󰻠",
-      "keyColor": "green"
-    },
-    {
-      "type": "gpu",
-      "key": "│ ├󰻑",
-      "format": "{2}",
       "keyColor": "green"
     },
     {

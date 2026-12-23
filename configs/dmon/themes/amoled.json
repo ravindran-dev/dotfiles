@@ -1,0 +1,30 @@
+{
+  "id": "amoled",
+  "name": "Dmon AMOLED",
+  "mode": "dark",
+  "description": "True black for OLED panels.",
+  "glass": 0.9,
+  "wallpaper": ["#000000", "#0D100B", "#424D37", "#BCC9A8"],
+  "colors": {
+    "bg0": "#000000",
+    "bg1": "#050607",
+    "surface": "#0D1013",
+    "elevated": "#161A1F",
+    "border": "#20262D",
+    "faint": "#3B434D",
+    "fg": "#F4F6F8",
+    "fg2": "#A4ADB8",
+    "fg3": "#8A929B",
+    "accent": "#B8F53D",
+    "accent_hover": "#CCFF65",
+    "on_accent": "#0B1003",
+    "success": "#48D597",
+    "warning": "#F5C451",
+    "error": "#F87171",
+    "info": "#79AAFF",
+    "magenta": "#C49BFF",
+    "cyan": "#5FD7E6",
+    "overlay": "#FFFFFF",
+    "shadow": "#000000"
+  }
+}

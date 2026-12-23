@@ -1,0 +1,21 @@
+#!/bin/sh
+# Open/close the AI Usage popup (waybar on-click).
+#   ai-usage-popup [claude|codex|antigravity]  toggle or switch provider
+#   ai-usage-popup --serve                     pre-start a warm instance
+R="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+for bin in "${DMON_POPUPS:-}" "$HOME/.local/lib/dmon/dmon-popups" /usr/lib/dmon/dmon-popups; do
+  [ -n "$bin" ] && [ -x "$bin" ] && break
+done
+[ -x "$bin" ] || { echo "dmon-popups is not installed: run install-dmon.sh" >&2; exit 127; }
+# with Dmon itself, the process behind all its popups already does this
+[ "${1:-}" = "--serve" ] && exec "$bin" serve ai-usage_popup
+
+fifo="$R/graphite-ai-usage_popup.fifo"
+show() { [ -p "$fifo" ] && printf 'show %s\n' "$1" | dd of="$fifo" oflag=nonblock status=none 2>/dev/null; }
+show "${1:-}" && exit 0
+setsid -f "$bin" serve ai-usage_popup >/dev/null 2>&1
+for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+  sleep 0.1
+  show "${1:-}" && exit 0
+done
+exit 1

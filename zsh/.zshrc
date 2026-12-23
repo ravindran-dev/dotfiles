@@ -10,6 +10,12 @@ autoload -Uz compinit colors add-zsh-hook
 compinit
 colors
 
+if [[ -f ~/.dircolors ]]; then
+  eval "$(dircolors -b ~/.dircolors)"
+elif (( $+commands[dircolors] )); then
+  eval "$(dircolors -b)"
+fi
+
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
@@ -41,6 +47,7 @@ alias health='linux-health && go run ./cmd/linux-health && cd'
 alias jarvis='bash /home/ravi/Jarvis/launch.sh'
 alias rustbook='firefox ~/book/book/index.html'
 alias gclone='git clone'
+
 # Custom two-line prompt. Dynamic names are literal text, never shell code.
 unsetopt prompt_subst
 
@@ -191,11 +198,25 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
 
+# Use Tab to accept autosuggestions (falling back to normal completion when none is shown),
+# instead of Right Arrow (forward-char / vi-forward-char).
+ZSH_AUTOSUGGEST_ACCEPT_WIDGETS=(
+  end-of-line
+  vi-end-of-line
+  vi-add-eol
+)
 source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
+_tab_autosuggest_or_complete() {
+  if [[ -n $POSTDISPLAY ]]; then
+    zle autosuggest-accept
+  else
+    zle expand-or-complete
+  fi
+}
+zle -N _tab_autosuggest_or_complete
+bindkey '^I' _tab_autosuggest_or_complete
+
 source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # Added by Antigravity CLI installer
 export PATH="/home/ravi/.local/bin:$PATH"
-
-# opencode
-export PATH="/home/ravi/.opencode/bin:$PATH"

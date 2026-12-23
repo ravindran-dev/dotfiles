@@ -1,0 +1,43 @@
+@import url("dmon-colors.css");
+/* AI usage modules - neutral capsule with three individual logo buttons. */
+#ai-usage {
+  padding: 0 3px;
+  margin: 5px 4px 5px 0;
+  border-radius: 10px;
+  background: alpha(@overlay, 0.035);
+  border: 1px solid alpha(@overlay, 0.05);
+}
+#custom-ai-claude,
+#custom-ai-codex,
+#custom-ai-antigravity {
+  background-color: transparent;
+  background-size: 16px 16px;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+  border-radius: 7px;
+  margin: 3px 1px;
+  padding: 0;
+  min-width: 26px;
+  min-height: 22px;
+  font-size: 1px;
+  color: transparent;
+}
+#custom-ai-claude      { background-image: url("/home/ravi/.local/share/ai-usage/icons/claude.svg"); }
+#custom-ai-codex       { background-image: url("/home/ravi/.local/share/ai-usage/icons/codex.svg"); }
+#custom-ai-antigravity { background-image: url("/home/ravi/.local/share/ai-usage/icons/antigravity.png"); }
+#custom-ai-claude:hover,
+#custom-ai-codex:hover,
+#custom-ai-antigravity:hover       { background-color: alpha(@overlay, 0.09); }
+#custom-ai-claude.warning,
+#custom-ai-codex.warning,
+#custom-ai-antigravity.warning     { background-color: alpha(@warning, 0.16); }
+#custom-ai-claude.critical,
+#custom-ai-codex.critical,
+#custom-ai-antigravity.critical    { background-color: alpha(@error, 0.22); }
+#custom-ai-claude.offline,
+#custom-ai-claude.empty,
+#custom-ai-codex.offline,
+#custom-ai-codex.empty,
+#custom-ai-antigravity.offline,
+#custom-ai-antigravity.empty       { opacity: 0.45; }

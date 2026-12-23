@@ -1,8 +1,6 @@
 [Default Applications]
-inode/directory=thunar.desktop
+inode/directory=org.gnome.Nautilus.desktop
 application/x-wayland-gnome-saved-search=thunar.desktop
-
-# Browser (Firefox)
 text/html=firefox.desktop
 x-scheme-handler/http=firefox.desktop
 x-scheme-handler/https=firefox.desktop
@@ -15,8 +13,6 @@ application/x-extension-shtml=firefox.desktop
 application/xhtml+xml=firefox.desktop
 application/x-extension-xhtml=firefox.desktop
 application/x-extension-xht=firefox.desktop
-
-# Office & PDF (ONLYOFFICE Desktop Editors)
 application/pdf=onlyoffice-desktopeditors.desktop
 application/msword=onlyoffice-desktopeditors.desktop
 application/vnd.openxmlformats-officedocument.wordprocessingml.document=onlyoffice-desktopeditors.desktop
@@ -30,8 +26,6 @@ application/vnd.oasis.opendocument.presentation=onlyoffice-desktopeditors.deskto
 application/rtf=onlyoffice-desktopeditors.desktop
 text/rtf=onlyoffice-desktopeditors.desktop
 text/csv=onlyoffice-desktopeditors.desktop
-
-# Images (Loupe)
 image/png=org.gnome.Loupe.desktop
 image/jpeg=org.gnome.Loupe.desktop
 image/gif=org.gnome.Loupe.desktop
@@ -42,8 +36,6 @@ image/svg+xml=org.gnome.Loupe.desktop
 image/avif=org.gnome.Loupe.desktop
 image/heif=org.gnome.Loupe.desktop
 image/x-icon=org.gnome.Loupe.desktop
-
-# Video (mpv)
 video/mp4=mpv.desktop
 video/x-matroska=mpv.desktop
 video/webm=mpv.desktop
@@ -54,10 +46,10 @@ video/x-flv=mpv.desktop
 video/mpeg=mpv.desktop
 video/ogg=mpv.desktop
 video/3gpp=mpv.desktop
-
-# Custom URI handlers
 x-scheme-handler/codex=chatgpt.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+text/markdown=neovim-markdown.desktop
+text/x-markdown=neovim-markdown.desktop
 
 [Added Associations]
 text/plain=org.kde.kate.desktop;
@@ -72,5 +64,6 @@ application/xhtml+xml=firefox.desktop;
 application/x-extension-xhtml=firefox.desktop;
 application/x-extension-xht=firefox.desktop;
 image/png=org.gnome.Loupe.desktop;org.gnome.gthumb.desktop;
-application/pdf=onlyoffice-desktopeditors.desktop;
+application/pdf=firefox.desktop;onlyoffice-desktopeditors.desktop;
 application/vnd.openxmlformats-officedocument.wordprocessingml.document=onlyoffice-desktopeditors.desktop;
+text/markdown=org.kde.kate.desktop;

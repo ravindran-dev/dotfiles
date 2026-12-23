@@ -1,14 +1,25 @@
 {
+  "reload_style_on_change": true,
   "layer": "top",
   "position": "top",
-  "height": 34,
+  "height": 36,
   "spacing": 4,
   "margin-top": 8,
   "margin-left": 10,
   "margin-right": 10,
-  "modules-left": ["sway/workspaces", "custom/media", "group/ai-usage"],
-  "modules-center": ["custom/window"],
-  "modules-right": ["tray", "group/connectivity", "group/system", "clock", "custom/power"],
+  "modules-left": ["image#dmon", "sway/workspaces", "custom/media", "group/ai-usage"],
+  "modules-center": ["group/center"],
+  "modules-right": ["tray", "group/connectivity", "group/system", "group/session"],
+
+  // A native GTK image button, refreshed only when the hub opens or closes.
+  "image#dmon": {
+    "multiple": true,
+    "exec": "\"${XDG_CONFIG_HOME:-$HOME/.config}/sway/dmon-run.sh\" hub-button",
+    "size": 24,
+    "signal": 17,
+    "on-click-right": "$HOME/.config/sway/waybar/scripts/popup.sh power",
+    "tooltip": true
+  },
 
   "group/ai-usage": {
     "orientation": "horizontal",
@@ -16,7 +27,7 @@
   },
 
   "custom/ai-claude": {
-    "exec": "$HOME/.local/share/ai-usage/waybar-module/module.py --provider claude",
+    "exec": "$HOME/.local/lib/dmon/dmon-daemon ai-usage bar claude",
     "return-type": "json",
     "interval": 60,
     "signal": 9,
@@ -26,7 +37,7 @@
   },
 
   "custom/ai-codex": {
-    "exec": "$HOME/.local/share/ai-usage/waybar-module/module.py --provider codex",
+    "exec": "$HOME/.local/lib/dmon/dmon-daemon ai-usage bar codex",
     "return-type": "json",
     "interval": 60,
     "signal": 9,
@@ -36,7 +47,7 @@
   },
 
   "custom/ai-antigravity": {
-    "exec": "$HOME/.local/share/ai-usage/waybar-module/module.py --provider antigravity",
+    "exec": "$HOME/.local/lib/dmon/dmon-daemon ai-usage bar antigravity",
     "return-type": "json",
     "interval": 60,
     "signal": 9,
@@ -52,7 +63,17 @@
 
   "group/system": {
     "orientation": "horizontal",
-    "modules": ["cpu", "memory", "custom/gpu", "power-profiles-daemon", "battery"]
+    "modules": ["cpu", "memory", "custom/gpu", "custom/profile", "battery"]
+  },
+
+  "group/center": {
+    "orientation": "horizontal",
+    "modules": ["custom/window", "clock"]
+  },
+
+  "group/session": {
+    "orientation": "horizontal",
+    "modules": ["custom/power"]
   },
 
   "sway/workspaces": {
@@ -62,18 +83,24 @@
   },
 
   "custom/window": {
-    "exec": "python3 $HOME/.config/sway/waybar/scripts/window-title.py",
+    "exec": "\"$HOME/.config/sway/dmon-run.sh\" window-title",
     "return-type": "json",
     "escape": false,
+    "max-length": 28,
+    // Waybar 0.16 removes the embedded image directive from the label. Keep
+    // the image visible when a click redraws the same cached label.
+    "icon": true,
+    "icon-size": 14,
+    "icon-spacing": 4,
     "tooltip": true,
     "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh notifications",
-    "on-click-right": "python3 $HOME/.config/sway/waybar/notifications-popup/notifications_popup.py --toggle-dnd",
-    "on-click-middle": "python3 $HOME/.config/sway/waybar/notifications-popup/notifications_popup.py --clear"
+    "on-click-right": "makoctl mode -t do-not-disturb",
+    "on-click-middle": "makoctl dismiss --all"
   },
 
 
   "custom/media": {
-    "exec": "python3 $HOME/.config/sway/waybar/scripts/media-visualizer.py",
+    "exec": "\"$HOME/.config/sway/dmon-run.sh\" media-visualizer",
     "return-type": "json",
     "escape": true,
     "on-click": "$HOME/.config/sway/waybar/scripts/media-click.sh",
@@ -84,44 +111,45 @@
   },
 
   "custom/hotspot": {
-    "exec": "python3 $HOME/.config/sway/waybar/hotspot-popup/status.py",
+    "exec": "\"$HOME/.config/sway/dmon-run.sh\" hotspot-status --watch",
     "return-type": "json",
-    "interval": 10,
-    "format": "<span color='#cfcfd2'>󰀂</span> {}",
+    "restart-interval": 2,
+    "exec-on-event": false,
+    "format": "{}",
     "tooltip": true,
     "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh hotspot",
-    "on-click-right": "python3 $HOME/.config/sway/waybar/hotspot-popup/hotspot_popup.py --toggle"
+    "on-click-right": "\"$HOME/.config/sway/dmon-run.sh\" hotspot-toggle"
   },
 
   "tray": {
-    "spacing": 10
+    "spacing": 4
   },
 
   "pulseaudio": {
-    "format": "<span color='#cfcfd2'>{icon}</span> {volume}%",
-    "format-muted": "<span color='#cfcfd2'>󰝟</span> mute",
-    "format-icons": {"default": ["󰕿", "󰖀", "󰕾"]},
+    "format": "{volume}%",
+    "format-muted": "mute",
+    "states": {"volume-low": 32, "volume-mid": 65},
     "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh volume",
-    "on-click-right": "pavucontrol"
+    "on-click-right": "$HOME/.config/sway/waybar/scripts/popup.sh hub --settings sound"
   },
 
   "network": {
-    "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
-    "format-wifi": "<span color='#cfcfd2'>{icon}</span> {essid}",
-    "format-ethernet": "<span color='#cfcfd2'>󰈀</span> wired",
-    "format-disconnected": "<span color='#cfcfd2'>󰤮</span> offline",
+    "states": {"signal-fair": 25, "signal-good": 50, "signal-strong": 75},
+    "format-wifi": "{essid}",
+    "format-ethernet": "wired",
+    "format-disconnected": "offline",
     "tooltip-format-wifi": "{essid} · {signalStrength}%\n{ifname} · {ipaddr}\n{frequency} GHz",
     "tooltip-format-ethernet": "{ifname} · {ipaddr}",
     "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh wifi",
     "on-click-middle": "$HOME/.config/sway/waybar/scripts/popup.sh netspeed --test",
-    "on-click-right": "nm-connection-editor"
+    "on-click-right": "$HOME/.config/sway/waybar/scripts/popup.sh hub --settings wifi"
   },
 
   "bluetooth": {
-    "format": "<span color='#cfcfd2'>󰂯</span> {status}",
-    "format-connected": "<span color='#cfcfd2'>󰂱</span> {device_alias}",
-    "format-disabled": "<span color='#cfcfd2'>󰂲</span> off",
-    "format-off": "<span color='#cfcfd2'>󰂲</span> off",
+    "format": "{status}",
+    "format-connected": "{device_alias}",
+    "format-disabled": "off",
+    "format-off": "off",
     "tooltip-format": "{controller_alias}\t{controller_address}",
     "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\nConnected: {device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
@@ -130,34 +158,36 @@
   },
 
   "cpu": {
-    "format": "<span color='#cfcfd2'>󰻠</span> {usage}%",
+    "format": "{usage}%",
     "tooltip-format": "CPU {usage}% · click for btop",
     "on-click": "kitty -o font_size=10.5 -o background_opacity=0.97 -o window_padding_width=10 --title btop -e btop"
   },
 
   "memory": {
-    "format": "<span color='#cfcfd2'>󰍛</span> {percentage}%",
+    "format": "{percentage}%",
     "tooltip-format": "Memory {used:0.1f}G / {total:0.1f}G · click for btop",
     "on-click": "kitty -o font_size=10.5 -o background_opacity=0.97 -o window_padding_width=10 --title btop -e btop"
   },
 
   "custom/gpu": {
-    "exec": "python3 $HOME/.config/sway/waybar/scripts/gpu-status.py",
+    "exec": "\"$HOME/.config/sway/dmon-run.sh\" gpu-status",
     "return-type": "json",
-    "interval": 15,
+    "interval": 3,
+    "signal": 11,
+    "format": "{alt}",
+    "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh gpu",
+    "on-click-right": "\"$HOME/.config/sway/dmon-run.sh\" gpu-status --toggle",
     "tooltip": true
   },
 
-  "power-profiles-daemon": {
-    "format": "<span color='#cfcfd2'>{icon}</span>",
-    "tooltip-format": "Power profile: {profile}\npower-saver = 60 Hz · no blur · max battery\nClick to cycle",
+  "custom/profile": {
+    "exec": "\"$HOME/.config/sway/dmon-run.sh\" power-status",
+    "return-type": "json",
+    "restart-interval": 5,
+    "exec-on-event": false,
+    "format": " ",
     "tooltip": true,
-    "format-icons": {
-      "default": "󰾅",
-      "performance": "󰓅",
-      "balanced": "󰾅",
-      "power-saver": "󰌪"
-    }
+    "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh profile"
   },
 
   "battery": {
@@ -165,19 +195,21 @@
     "adapter": "ADP1",
     "interval": 30,
     "states": {
+      "critical": 15,
       "warning": 30,
-      "critical": 15
+      "l45": 45,
+      "l60": 60,
+      "l75": 75,
+      "l90": 90,
+      "l100": 100
     },
-    "format": "<span color='#cfcfd2'>{icon}</span> {capacity}%",
-    "format-charging": "<span color='#cfcfd2'>󱐋 {icon}</span> {capacity}%",
-    "format-plugged": "<span color='#cfcfd2'>󰚥</span> {capacity}%",
-    "format-full": "<span color='#cfcfd2'>󰁹</span> {capacity}%",
-    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-    "tooltip-format": "{timeTo} · {capacity}%"
+    "format": "{capacity}%",
+    "tooltip-format": "{timeTo} · {capacity}% · click for details",
+    "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh battery"
   },
 
   "clock": {
-    "format": "<span color='#cfcfd2'>󰥔</span> {:%a %d %b  %H:%M}",
+    "format": "{0:%a %d %b}  <span font_family='JetBrainsMono Nerd Font' fgalpha='78%'>󰥔 </span>{0:%I:%M %p}",
     "tooltip-format": "<tt>{calendar}</tt>",
     "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh calendar",
     "calendar": {
@@ -185,11 +217,11 @@
       "weeks-pos": "left",
       "on-scroll": 1,
       "format": {
-        "months": "<span color='#cfcfd2'><b>{}</b></span>",
-        "weekdays": "<span color='#55555a'><b>{}</b></span>",
-        "weeks": "<span color='#3e3e42'>{:%V}</span>",
-        "days": "<span color='#a8a8ad'>{}</span>",
-        "today": "<span color='#ffffff'><b><u>{}</u></b></span>"
+        "months": "<span font_family='JetBrainsMono Nerd Font' fgalpha='78%'><b>{}</b></span>",
+        "weekdays": "<b>{}</b>",
+        "weeks": "<span fgalpha='80%'>{:%V}</span>",
+        "days": "{}",
+        "today": "<b><u>{}</u></b>"
       }
     },
     "actions": {
@@ -198,9 +230,9 @@
     }
   },
   "custom/power": {
-    "format": "<span color='#cfcfd2'>󰐥</span>",
+    "format": " ",
     "tooltip": true,
-    "tooltip-format": "Power menu · Lock, Logout, Sleep, Reboot, Shutdown",
+    "tooltip-format": "Dmon Power · Lock, Sleep, Logout, Reboot, Shutdown",
     "on-click": "$HOME/.config/sway/waybar/scripts/popup.sh power",
     "on-click-right": "$HOME/.config/sway/lock.sh"
   }
